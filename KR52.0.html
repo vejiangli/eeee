@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>2027 韩国行 · 旅行攻略</title>
+<style>
+*{ box-sizing: border-box; }
+:root{
+  --primary:#4a7cff;
+  --bg:#f4f6fb;
+  --text:#1e2433;
+  --muted:#8a93a8;
+  --line:#e6eaf3;
+  --radius:16px;
+}
+html{ -webkit-text-size-adjust:100%; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.5;
+  overflow-x:hidden;
+}
+button, a, input, select, label{
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.app{ max-width:1100px; margin:0 auto; padding:16px 16px calc(80px + env(safe-area-inset-bottom)); }
+
+.hero{
+  border-radius:24px; padding:28px 24px;
+  background:linear-gradient(135deg,#3d6bff 0%,#6a5cff 50%,#ff6f91 100%);
+  color:#fff; box-shadow:0 14px 34px rgba(74,124,255,.30);
+}
+.badge{
+  display:inline-block; background:rgba(255,255,255,.22);
+  padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:14px;
+}
+.hero h1{ margin:0 0 6px; font-size:26px; letter-spacing:.5px; }
+.hero-sub{ margin:0; opacity:.92; font-size:14px; }
+.countdown{
+  margin-top:18px; display:inline-block;
+  background:rgba(255,255,255,.18); padding:9px 16px; border-radius:14px; font-size:14px;
+}
+.countdown strong{ font-size:20px; margin:0 3px; }
+
+.tabs{
+  display:flex; gap:8px; margin:18px 0; overflow-x:auto; padding-bottom:2px;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity;
+}
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{
+  flex:1; min-width:78px; border:none; cursor:pointer; font-family:inherit;
+  background:#fff; color:var(--muted); font-size:13.5px; font-weight:600;
+  padding:12px 6px; border-radius:14px; white-space:nowrap;
+  box-shadow:0 2px 10px rgba(30,36,51,.05); transition:all .18s ease;
+  scroll-snap-align:start;
+}
+.tab.active{
+  background:linear-gradient(135deg,#4a7cff,#6a5cff); color:#fff;
+  box-shadow:0 8px 20px rgba(74,124,255,.32);
+}
+.panel{ display:none; }
+.panel.active{ display:block; animation:fade .25s ease; }
+@keyframes fade{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+
+.card{
+  background:#fff; border-radius:var(--radius); padding:18px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06); margin-bottom:14px;
+}
+.card-title{ margin:0 0 14px; font-size:15px; font-weight:700; }
+.fld{
+  font-family:inherit; font-size:14px; color:var(--text);
+  border:1px solid var(--line); background:#fafbfe;
+  border-radius:10px; padding:9px 11px; width:100%;
+  transition:border-color .15s, background .15s;
+  min-height:42px;
+}
+.fld:focus{ outline:none; border-color:var(--primary); background:#fff; }
+.fld::placeholder{ color:#b3bccd; }
+.form-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+.btn-primary{
+  width:100%; margin-top:12px; border:none; cursor:pointer; font-family:inherit;
+  background:linear-gradient(135deg,#4a7cff,#6a5cff); color:#fff;
+  padding:12px; border-radius:12px; font-size:14px; font-weight:600;
+  min-height:44px;
+}
+.btn-primary:active{ transform:scale(.99); }
+
+.day-card{
+  background:#fff; border-radius:var(--radius); padding:16px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06); margin-bottom:14px;
+}
+.day-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.day-num{
+  background:linear-gradient(135deg,#4a7cff,#6a5cff); color:#fff;
+  font-size:11px; font-weight:700; padding:5px 9px; border-radius:9px;
+  letter-spacing:.5px; flex:none;
+}
+.day-date{ font-size:15px; font-weight:700; }
+.day-date .wk{ color:var(--muted); font-weight:500; font-size:13px; margin-left:6px; }
+.day-title{
+  width:100%; border:none; border-bottom:1px dashed var(--line);
+  background:transparent; padding:6px 2px 8px; font-size:14px;
+  color:var(--text); font-family:inherit; margin-bottom:10px;
+}
+.day-title:focus{ outline:none; border-bottom-color:var(--primary); }
+.day-title::placeholder{ color:#b3bccd; }
+
+.item-block{ margin-bottom:14px; }
+.item{ display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+.item .t{ width:78px; flex:none; }
+.item .c{ flex:1; min-width:0; }
+.del{
+  flex:none; width:30px; height:30px; border:none; cursor:pointer;
+  background:#fff0f3; color:#ff5c7a; border-radius:9px;
+  font-size:17px; line-height:1; font-family:inherit;
+}
+.del:hover{ background:#ffe1e7; }
+.icon-btn{
+  flex:none; width:30px; height:30px; border:none; cursor:pointer;
+  background:#f2f5fb; color:var(--muted); border-radius:9px;
+  font-size:14px; line-height:1; font-family:inherit;
+}
+.icon-btn:hover{ background:#e6ecf8; color:var(--primary); }
+
+.transit{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.transit .fld{ flex:1 1 92px; min-width:0; font-size:12.5px; padding:7px 8px; min-height:36px; }
+
+.add-item{
+  width:100%; border:1px dashed #cbd5ea; background:transparent; font-family:inherit;
+  color:var(--primary); padding:10px; border-radius:10px;
+  font-size:13px; font-weight:600; cursor:pointer; margin-top:4px;
+  min-height:42px;
+}
+.add-item:hover{ background:#f2f6ff; }
+
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-bottom:14px; }
+.stat{ background:#fff; border-radius:14px; padding:14px; box-shadow:0 2px 14px rgba(30,36,51,.06); }
+.stat .lbl{ font-size:12px; color:var(--muted); margin-bottom:6px; }
+.stat .val{ font-size:19px; font-weight:700; }
+.member-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-bottom:14px; }
+.mstat{
+  background:#fff; border-radius:14px; padding:12px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06);
+  cursor:pointer; transition:all .15s; border:2px solid transparent;
+}
+.mstat:hover{ transform:translateY(-1px); }
+.mstat.sel{ border-color:var(--primary); background:#f5f8ff; }
+.mstat .mname{ font-size:12px; color:var(--muted); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mstat .mval{ font-size:16px; font-weight:700; }
+.mstat .msub{ font-size:11px; color:var(--muted); margin-top:2px; }
+
+.member-detail{ margin-bottom:14px; }
+.md-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.md-name{ font-size:16px; font-weight:700; }
+.md-sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+.seg{ display:flex; background:#f2f5fb; border-radius:10px; padding:3px; gap:2px; }
+.seg-btn{
+  border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:600;
+  color:var(--muted); padding:7px 12px; border-radius:8px; cursor:pointer; transition:all .15s;
+}
+.seg-btn.active{ background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,.08); }
+
+.bars{ display:flex; flex-direction:column; gap:10px; }
+.bar-row{ display:flex; align-items:center; gap:10px; font-size:13px; }
+.bar-label{ width:48px; flex:none; color:var(--muted); }
+.bar-track{ flex:1; height:16px; background:#f2f5fb; border-radius:8px; overflow:hidden; }
+.bar-fill{ height:100%; border-radius:8px; transition:width .35s ease; min-width:2px; }
+.bar-val{ width:74px; flex:none; text-align:right; font-weight:700; }
+
+.pie-wrap{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.pie{ position:relative; width:140px; height:140px; border-radius:50%; flex:none; }
+.pie-hole{ position:absolute; inset:26%; background:#fff; border-radius:50%; }
+.legend{ flex:1; min-width:140px; display:flex; flex-direction:column; gap:8px; }
+.legend-row{ display:flex; align-items:center; gap:8px; font-size:13px; }
+.dot{ width:10px; height:10px; border-radius:3px; flex:none; }
+.lg-name{ flex:1; }
+.lg-val{ font-weight:700; }
+
+.day-group{
+  background:#fff; border-radius:var(--radius); padding:14px 16px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06); margin-bottom:12px;
+}
+.day-group-head{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:13px; font-weight:700; padding-bottom:10px; margin-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+.day-group-head .sum{ color:var(--primary); }
+.exp-row{ display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid #f2f5fa; font-size:13px; }
+.exp-row:last-child{ border-bottom:none; }
+.tag{ flex:none; background:#eef3ff; color:#4a7cff; padding:3px 8px; border-radius:7px; font-size:11px; font-weight:600; }
+.who{ flex:none; font-weight:600; max-width:70px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.amt{ flex:none; font-weight:700; }
+.cny{ flex:none; color:var(--muted); font-size:12px; }
+.note{ flex:1; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+
+.wish-card{
+  background:#fff; border-radius:var(--radius); padding:16px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06); margin-bottom:12px;
+}
+.wish-head{
+  display:flex; align-items:center; gap:8px; margin-bottom:10px;
+  cursor:pointer; user-select:none;
+  padding:4px 0;
+}
+.wish-arrow{
+  flex:none; width:16px; text-align:center; color:var(--muted);
+  font-size:12px; transition:transform .15s;
+}
+.avatar{
+  width:28px; height:28px; border-radius:50%; flex:none;
+  background:linear-gradient(135deg,#4a7cff,#6a5cff); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+}
+.wn{ font-weight:700; font-size:15px; flex:1; }
+.wsum{ font-size:12px; color:var(--primary); font-weight:600; }
+
+.wish-cat-head{
+  display:flex; align-items:center; gap:6px; padding:10px 4px; margin-top:4px;
+  font-size:12.5px; font-weight:700; color:var(--muted);
+  cursor:pointer; user-select:none; border-bottom:1px solid var(--line);
+}
+.cat-arrow{ width:14px; text-align:center; font-size:11px; }
+.wish-cat-body{ padding-left:2px; }
+
+.wish-item{ display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid #f2f5fa; font-size:14px; }
+.wish-item:last-child{ border-bottom:none; }
+.wish-item input[type="checkbox"]{ width:18px; height:18px; accent-color:var(--primary); cursor:pointer; flex:none; }
+.wname{ flex:1; min-width:0; overflow-wrap:anywhere; }
+.wish-item.bought .wname{ text-decoration:line-through; color:var(--muted); }
+.wcat{
+  display:inline-block; background:#eef3ff; color:#4a7cff;
+  font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:5px; margin-right:6px;
+}
+.wprice{ flex:none; font-weight:600; color:var(--primary); font-size:13px; }
+.wnote{ font-size:12px; color:var(--muted); display:block; overflow-wrap:anywhere; }
+
+.wish-thumb{
+  width:42px; height:42px; border-radius:8px; object-fit:cover;
+  flex:none; margin-right:4px; vertical-align:middle;
+  border:1px solid var(--line); background:#fafbfe;
+}
+.wish-edit{
+  margin:2px 0 14px; padding:12px; background:#f8faff;
+  border-radius:12px; border:1px solid #e6ecf8;
+}
+.edit-img-row{
+  display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;
+}
+.edit-preview{
+  width:54px; height:54px; border-radius:8px; object-fit:cover;
+  border:1px solid var(--line); background:#fafbfe; flex:none;
+}
+.edit-actions{ display:flex; gap:8px; margin-top:10px; }
+.edit-actions .btn-primary{ margin-top:0; flex:1; }
+.edit-actions .btn-outline{ flex:1; }
+
+.pack-hint{
+  font-size:12px; color:var(--muted); margin:0 0 10px;
+  background:#fff; border-radius:10px; padding:9px 12px;
+  box-shadow:0 2px 10px rgba(30,36,51,.04);
+}
+.pack-wrap{
+  background:#fff; border-radius:var(--radius); padding:14px;
+  box-shadow:0 2px 14px rgba(30,36,51,.06); margin-bottom:14px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+.pack-table{ width:100%; border-collapse:separate; border-spacing:0; min-width:520px; }
+.pack-table th{
+  font-size:12px; color:var(--muted); font-weight:600;
+  padding:8px 4px; text-align:center; border-bottom:1px solid var(--line);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.pack-table th.pk-item-col{ text-align:left; padding-left:4px; }
+.pack-table th:not(.pk-item-col){ width:58px; max-width:58px; }
+.pk-item-col{ width:160px; min-width:140px; text-align:left; }
+.pack-table td{ padding:6px 3px; border-bottom:1px solid #f2f5fa; text-align:center; }
+.pk-item-wrap{ display:flex; align-items:center; gap:3px; }
+.pk-name{
+  flex:1; min-width:0; border:1px solid transparent; background:transparent;
+  font-family:inherit; font-size:13.5px; color:var(--text);
+  padding:6px 5px; border-radius:8px;
+}
+.pk-name:focus{ outline:none; border-color:var(--primary); background:#fff; }
+.pk-name::placeholder{ color:#b3bccd; }
+.pk-del{ width:26px; height:26px; font-size:15px; border-radius:8px; }
+.pk-cell{ position:relative; }
+.cell-btn{
+  width:38px; height:38px; border-radius:10px; border:1px solid var(--line);
+  background:#fafbfe; font-size:16px; cursor:pointer; font-family:inherit;
+  color:#c0c8d8; transition:all .12s; padding:0;
+}
+.cell-btn:hover{ border-color:#cbd5ea; }
+.cell-btn.yes{ background:#e9fbf0; border-color:#b6f0cc; color:#16a34a; font-weight:700; }
+.cell-btn.no{ background:#fff0f3; border-color:#ffd0d8; color:#e34a6a; font-weight:700; }
+.pk-sum-row td{
+  font-size:12px; color:var(--muted); font-weight:600;
+  padding-top:8px; border-bottom:none;
+}
+
+.empty{ color:#b3bccd; font-size:13px; padding:8px 0; text-align:center; }
+
+.rate-row{ display:flex; align-items:center; gap:10px; font-size:14px; }
+.rate-row .fld{ width:100px; }
+.hint{ font-size:12px; color:var(--muted); margin:10px 0 0; }
+.btn-row{ display:flex; gap:10px; }
+.btn-outline{
+  flex:1; border:1px solid var(--line); background:#fff; color:var(--text);
+  padding:10px; border-radius:12px; font-size:14px; cursor:pointer; font-family:inherit; text-align:center;
+  min-height:44px;
+}
+.btn-outline:hover{ background:#f7f9ff; }
+.btn-danger{
+  flex:1; border:1px solid #ffd0d8; background:#fff5f7; color:#e34a6a;
+  padding:10px; border-radius:12px; font-size:14px; cursor:pointer; font-family:inherit;
+  min-height:44px;
+}
+
+/* ================= 手机端适配 ================= */
+@media (max-width: 520px){
+  .app{ padding:10px 10px calc(70px + env(safe-area-inset-bottom)); }
+
+  .hero{ padding:20px 16px; border-radius:20px; }
+  .hero h1{ font-size:21px; }
+  .hero-sub{ font-size:13px; }
+  .badge{ font-size:11px; }
+  .countdown{ font-size:13px; padding:8px 14px; margin-top:14px; }
+  .countdown strong{ font-size:18px; }
+
+  .tabs{ gap:6px; margin:14px 0; }
+  .tab{ min-width:66px; font-size:12px; padding:11px 4px; border-radius:12px; }
+
+  .card{ padding:14px; border-radius:14px; }
+  .card-title{ font-size:14px; margin-bottom:12px; }
+
+  /* iOS 输入框不缩放 */
+  .fld{ font-size:16px; padding:10px 11px; }
+  select.fld{ font-size:15px; }
+  .day-title{ font-size:16px; }
+
+  .form-grid{ grid-template-columns:1fr; gap:8px; }
+
+  .day-card{ padding:14px; }
+  .day-date{ font-size:14px; }
+  .item{ gap:6px; }
+  .item .t{ width:62px; }
+  .del{ width:34px; height:34px; font-size:18px; }
+  .icon-btn{ width:34px; height:34px; font-size:15px; }
+  .transit .fld{ flex:1 1 100%; }
+  .transit{ gap:6px; }
+
+  .stat-grid{ grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat{ padding:11px; border-radius:12px; }
+  .stat .lbl{ font-size:11px; margin-bottom:4px; }
+  .stat .val{ font-size:16px; }
+  .member-grid{ grid-template-columns:repeat(2,1fr); gap:8px; }
+  .mstat{ padding:11px; border-radius:12px; }
+  .mstat .mval{ font-size:15px; }
+
+  .exp-row{ flex-wrap:wrap; gap:6px; padding:10px 0; }
+  .exp-row .note{ order:5; flex-basis:100%; white-space:normal; overflow:visible; text-overflow:clip; }
+  .amt{ font-size:14px; }
+  .day-group{ padding:12px 13px; }
+
+  .member-detail .md-head{ gap:8px; }
+  .bars .bar-label{ width:44px; font-size:12px; }
+  .bar-val{ width:64px; font-size:12.5px; }
+  .pie{ width:118px; height:118px; }
+  .legend-row{ font-size:12.5px; }
+
+  .wish-card{ padding:14px; }
+  .wish-head{ padding:6px 0; }
+  .wish-thumb{ width:36px; height:36px; }
+  .wish-item{ gap:6px; }
+  .wprice{ font-size:12.5px; }
+  .wish-item input[type="checkbox"]{ width:20px; height:20px; }
+
+  .wish-edit{ padding:10px; }
+  .edit-img-row{ gap:6px; }
+  .edit-preview{ width:46px; height:46px; }
+  .edit-actions{ flex-direction:column; }
+  .edit-actions .btn-primary,
+  .edit-actions .btn-outline{ width:100%; min-height:44px; }
+
+  .pack-hint{ font-size:11.5px; padding:8px 10px; border-radius:8px; }
+  .pack-wrap{ padding:10px; border-radius:14px; }
+  .pack-table{ min-width:340px; }
+  .pk-item-col{ width:100px; min-width:96px; }
+  .pack-table th:not(.pk-item-col){ width:42px; max-width:42px; font-size:11px; padding:7px 2px; }
+  .pk-name{ font-size:13px; padding:5px 4px; }
+  .cell-btn{ width:36px; height:36px; font-size:15px; border-radius:9px; }
+  .pk-del{ width:24px; height:24px; font-size:14px; }
+  .pack-table td{ padding:5px 2px; }
+
+  .rate-row{ flex-wrap:wrap; }
+  .rate-row .fld{ width:90px; }
+  .btn-row{ flex-wrap:wrap; }
+  .btn-row > *{ flex:1 1 100%; }
+
+  .hint{ font-size:11.5px; }
+}
+
+/* 超窄屏（≤360px）进一步压缩 */
+@media (max-width: 360px){
+  .tab{ min-width:60px; font-size:11px; padding:10px 3px; }
+  .hero h1{ font-size:19px; }
+  .pack-table{ min-width:320px; }
+  .pk-item-col{ width:90px; min-width:86px; }
+  .pack-table th:not(.pk-item-col){ width:40px; max-width:40px; }
+  .cell-btn{ width:34px; height:34px; font-size:14px; }
+  .wish-thumb{ width:32px; height:32px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="badge">🇰🇷 韩国 · 5人同行</div>
+    <h1>2027 冬季韩国行</h1>
+    <p class="hero-sub">2027年1月25日 — 1月30日 · 6天5晚 · 首尔</p>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab" data-tab="packing">🎒 行李清单</button>
+    <button class="tab active" data-tab="itinerary">📅 行程</button>
+    <button class="tab" data-tab="expense">💰 记账</button>
+    <button class="tab" data-tab="wish">🛍️ 心愿单</button>
+    <button class="tab" data-tab="settings">⚙️ 设置</button>
+  </nav>
+
+  <main>
+    <!-- 行李清单 -->
+    <section class="panel" id="panel-packing">
+      <p class="pack-hint">点单元格循环切换：✔ / ✕ / ○</p>
+      <div class="card">
+        <h3 class="card-title">➕ 添加物品</h3>
+        <div class="form-grid">
+          <input id="pack-new" class="fld" placeholder="物品名称，如：护照 / 转换插头 / 保暖外套">
+        </div>
+        <button class="btn-primary" data-act="pack-add">添加物品</button>
+      </div>
+      <div class="stat-grid" id="pack-stats"></div>
+      <div class="pack-wrap" id="packing-table"></div>
+    </section>
+
+    <!-- 行程 -->
+    <section class="panel active" id="panel-itinerary">
+      <div id="itinerary"></div>
+    </section>
+
+    <!-- 记账 -->
+    <section class="panel" id="panel-expense">
+      <div class="card">
+        <h3 class="card-title">➕ 添加消费记录</h3>
+        <div class="form-grid">
+          <select id="exp-member" class="fld"></select>
+          <select id="exp-date" class="fld"></select>
+          <select id="exp-cat" class="fld">
+            <option>餐饮</option><option>交通</option><option>购物</option>
+            <option>门票</option><option>住宿</option><option>其他</option>
+          </select>
+          <input id="exp-amount" class="fld" type="number" placeholder="金额" min="0" inputmode="decimal">
+          <select id="exp-currency" class="fld">
+            <option value="KRW">₩ 韩元</option>
+            <option value="CNY">¥ 人民币</option>
+          </select>
+          <input id="exp-note" class="fld" placeholder="备注（选填）">
+        </div>
+        <button class="btn-primary" data-act="exp-add">添加记录</button>
+      </div>
+
+      <div class="stat-grid" id="exp-stats"></div>
+      <div class="member-grid" id="exp-members"></div>
+      <div id="exp-detail"></div>
+      <div id="exp-list"></div>
+    </section>
+
+    <!-- 心愿单 -->
+    <section class="panel" id="panel-wish">
+      <div class="card">
+        <h3 class="card-title">➕ 添加心愿商品</h3>
+        <div class="form-grid">
+          <select id="wish-member" class="fld"></select>
+          <input id="wish-name" class="fld" placeholder="商品名称">
+          <select id="wish-category" class="fld"></select>
+          <input id="wish-price" class="fld" type="number" placeholder="预估价格" min="0" inputmode="decimal">
+          <select id="wish-currency" class="fld">
+            <option value="KRW">₩ 韩元</option>
+            <option value="CNY">¥ 人民币</option>
+          </select>
+          <input id="wish-note" class="fld" placeholder="在哪买 / 备注">
+          <input id="wish-image" class="fld" type="file" accept="image/*">
+        </div>
+        <div id="wish-image-preview" style="margin-top:8px;"></div>
+        <button class="btn-primary" data-act="wish-add">添加心愿</button>
+      </div>
+
+      <div class="stat-grid" id="wish-stats"></div>
+      <div id="wish-list"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="panel" id="panel-settings">
+      <div class="card">
+        <h3 class="card-title">👥 成员名字</h3>
+        <div class="form-grid" id="member-inputs"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">💱 汇率设置</h3>
+        <div class="rate-row">
+          <span>1 人民币 =</span>
+          <input id="rate-input" class="fld" type="number" data-bind="rate" min="1" inputmode="decimal">
+          <span>韩元</span>
+        </div>
+        <p class="hint">默认按 1 CNY ≈ 190 KRW 折算，请按出行前实时汇率调整。</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">💾 数据管理</h3>
+        <div class="btn-row">
+          <button class="btn-outline" data-act="export">导出数据</button>
+          <label class="btn-outline" style="display:flex;align-items:center;justify-content:center;">
+            导入数据<input type="file" id="import-file" accept=".json" hidden>
+          </label>
+          <button class="btn-danger" data-act="clear">清空数据</button>
+        </div>
+        <p class="hint">每次修改都会立即保存到当前浏览器，换设备请先导出再导入。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================= 常量 ================= */
+const STORAGE_KEY = 'korea-trip-2027-v1';
+const DATES = ['2027-01-25','2027-01-26','2027-01-27','2027-01-28','2027-01-29','2027-01-30'];
+const WEEKDAYS = ['周日','周一','周二','周三','周四','周五','周六'];
+
+const CAT_COLORS = {
+  '餐饮':'#ff8a4c','交通':'#4a7cff','购物':'#ff5c7a',
+  '门票':'#8b5cf6','住宿':'#22c55e','其他':'#94a3b8'
+};
+
+const TRANSPORT_TYPES = [
+  {v:'', label:'方式'},
+  {v:'walk', label:'步行'},
+  {v:'subway', label:'地铁'},
+  {v:'bus', label:'公交'},
+  {v:'taxi', label:'打车'}
+];
+const SUBWAY_LINES = [
+  '1号线','2号线','3号线','4号线','5号线','6号线','7号线','8号线','9号线',
+  '机场快线 AREX','京义中央线','新盆唐线','水仁·盆唐线','其他'
+];
+const DURATIONS = (() => { const a=[]; for(let m=0;m<=180;m+=5) a.push(m); return a; })();
+
+const WISH_CATEGORIES = [
+  '化妆品','护肤品','服饰','鞋包','数码','食品','保健品','纪念品','其他'
+];
+
+/* ================= 工具 ================= */
+function dateInfo(ds){
+  const [y,m,d] = ds.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  return { md:`${m}月${d}日`, wd:WEEKDAYS[dt.getDay()] };
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+function fmt(n){
+  if(!isFinite(n)) n = 0;
+  return Math.round(n).toLocaleString('zh-CN');
+}
+
+/* ================= 默认数据 ================= */
+function defaultItinerary(){
+  const it = (time, text, transport) => ({time, text, transport: transport || {type:'', duration:0, line:''}});
+  return {
+    '2027-01-25': { title:'出发 · 抵达首尔', items:[
+      it('09:00','机场集合，办理值机 & 托运'),
+      it('12:30','飞抵仁川国际机场 → 入境、取行李、办 T-money 交通卡'),
+      it('15:30','AREX 机场快线 → 首尔站，酒店 Check-in', {type:'subway', duration:45, line:'机场快线 AREX'}),
+      it('18:00','明洞逛街 + 晚餐（烤肉 / 部队锅）', {type:'subway', duration:20, line:'4号线'})
+    ]},
+    '2027-01-26': { title:'明洞 · 南山首尔塔', items:[
+      it('10:00','明洞换钱 + 逛街（免税店 / 药妆 / 服饰）', {type:'walk', duration:10, line:''}),
+      it('13:00','午餐：明洞小吃街', {type:'walk', duration:5, line:''}),
+      it('15:30','南山公园 → N首尔塔（日落 + 夜景）', {type:'bus', duration:15, line:''}),
+      it('19:00','晚餐，回酒店休息', {type:'taxi', duration:20, line:''})
+    ]},
+    '2027-01-27': { title:'景福宫 · 北村 · 三清洞', items:[
+      it('09:30','景福宫（穿韩服免门票）+ 守门将换岗仪式', {type:'subway', duration:30, line:'3号线'}),
+      it('12:00','土俗村参鸡汤 午餐', {type:'walk', duration:10, line:''}),
+      it('14:00','北村韩屋村 → 三清洞咖啡街', {type:'walk', duration:15, line:''}),
+      it('18:00','仁寺洞晚餐，传统茶屋', {type:'subway', duration:15, line:'3号线'})
+    ]},
+    '2027-01-28': { title:'江南 · 汉南洞 · 梨泰院', items:[
+      it('10:30','江南 COEX 星空图书馆 / 现代百货', {type:'subway', duration:40, line:'2号线'}),
+      it('13:00','午餐：江南烤肉', {type:'walk', duration:8, line:''}),
+      it('15:00','汉南洞设计师小店 + 咖啡', {type:'taxi', duration:15, line:''}),
+      it('19:00','梨泰院晚餐 + 酒吧街', {type:'subway', duration:25, line:'6号线'})
+    ]},
+    '2027-01-29': { title:'弘大 · 购物日', items:[
+      it('11:00','弘大商圈（服装 / 化妆品 / 潮牌）', {type:'subway', duration:30, line:'2号线'}),
+      it('13:00','午餐：弘大炸鸡', {type:'walk', duration:5, line:''}),
+      it('15:00','乐天 / 新世界免税店补货', {type:'subway', duration:35, line:'2号线'}),
+      it('19:00','弘大街头表演 + 最后一顿大餐', {type:'taxi', duration:20, line:''})
+    ]},
+    '2027-01-30': { title:'返程', items:[
+      it('09:00','退房，寄存行李 / 机场大巴', {type:'bus', duration:20, line:''}),
+      it('11:30','仁川机场，办理退税 & 值机', {type:'subway', duration:60, line:'机场快线 AREX'}),
+      it('14:00','登机返程')
+    ]}
+  };
+}
+function defaultPacking(){
+  const names = ['护照 & 签证','转换插头','充电宝','保暖外套','常用药品','洗漱用品','现金 / 信用卡'];
+  return names.map(n => ({ id: uid(), name: n, marks: [null,null,null,null,null] }));
+}
+function defaultState(){
+  return {
+    members: ['成员1','成员2','成员3','成员4','成员5'],
+    rate: 190,
+    itinerary: defaultItinerary(),
+    expenses: [],
+    wishes: [],
+    packing: defaultPacking()
+  };
+}
+
+/* ================= 读写 ================= */
+let state;
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const d = JSON.parse(raw);
+    const s = Object.assign(defaultState(), d);
+    if(!Array.isArray(s.packing)) s.packing = defaultPacking();
+    return s;
+  }catch(e){ return defaultState(); }
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn('保存失败，图片可能过大', e); }
+}
+window.addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden') save();
+});
+
+/* ================= 业务辅助 ================= */
+function toCNY(amount, currency){
+  const n = Number(amount) || 0;
+  return currency === 'CNY' ? n : n / (state.rate || 190);
+}
+function ensureDay(ds){
+  if(!state.itinerary[ds]) state.itinerary[ds] = { title:'', items:[] };
+  const d = state.itinerary[ds];
+  if(!d.items) d.items = [];
+  d.items.forEach(it => {
+    if(!it.transport) it.transport = {type:'', duration:0, line:''};
+  });
+  return d;
+}
+function packMarks(item){
+  if(!Array.isArray(item.marks)) item.marks = [];
+  while(item.marks.length < state.members.length) item.marks.push(null);
+  if(item.marks.length > state.members.length) item.marks.length = state.members.length;
+  return item.marks;
+}
+function compressImage(file, maxW, quality, cb){
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if(w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* 运行时 UI 状态 */
+let selectedMember = null;
+let chartType = 'bar';
+let editingWish = null;
+let collapsedMembers = new Set();
+let collapsedCats = new Set();
+let pendingWishImage = '';
+
+/* ================= 倒计时 ================= */
+function renderCountdown(){
+  const el = document.getElementById('countdown');
+  const now = new Date();
+  const start = new Date(2027, 0, 25);
+  const diff = Math.ceil((start - now) / 86400000);
+  if(diff > 0){
+    el.innerHTML = `距离出发还有 <strong>${diff}</strong> 天`;
+  } else if(diff > -6){
+    el.innerHTML = `🎉 正在旅行中，玩得开心！`;
+  } else {
+    el.innerHTML = `✨ 行程已结束，美好回忆永存`;
+  }
+}
+
+/* ================= 行程 ================= */
+function itemHTML(ds, j, it){
+  const t = it.transport || {type:'', duration:0, line:''};
+  const typeOpts = TRANSPORT_TYPES.map(x =>
+    `<option value="${x.v}" ${t.type === x.v ? 'selected' : ''}>${x.label}</option>`
+  ).join('');
+  const durOpts = DURATIONS.map(m =>
+    `<option value="${m}" ${(t.duration || 0) == m ? 'selected' : ''}>${m ? m + ' 分钟' : '时长'}</option>`
+  ).join('');
+  const lineOpts = `<option value="">线路</option>` + SUBWAY_LINES.map(l =>
+    `<option value="${l}" ${t.line === l ? 'selected' : ''}>${l}</option>`
+  ).join('');
+
+  let extra = '';
+  if(t.type){
+    extra += `<select class="fld" data-bind="transit-duration" data-date="${ds}" data-idx="${j}">${durOpts}</select>`;
+  }
+  if(t.type === 'subway'){
+    extra += `<select class="fld" data-bind="transit-line" data-date="${ds}" data-idx="${j}">${lineOpts}</select>`;
+  }
+
+  return `
+  <div class="item-block">
+    <div class="item">
+      <input class="fld t" data-bind="item-time" data-date="${ds}" data-idx="${j}" value="${esc(it.time)}" placeholder="时间">
+      <input class="fld c" data-bind="item-text" data-date="${ds}" data-idx="${j}" value="${esc(it.text)}" placeholder="行程内容">
+      <button class="del" data-act="del-item" data-date="${ds}" data-idx="${j}" title="删除">×</button>
+    </div>
+    <div class="transit">
+      <select class="fld" data-bind="transit-type" data-date="${ds}" data-idx="${j}">${typeOpts}</select>
+      ${extra}
+    </div>
+  </div>`;
+}
+function renderItinerary(){
+  const wrap = document.getElementById('itinerary');
+  wrap.innerHTML = DATES.map((ds, i) => {
+    const day = ensureDay(ds);
+    const info = dateInfo(ds);
+    const items = day.items.map((it, j) => itemHTML(ds, j, it)).join('');
+    return `
+    <div class="day-card">
+      <div class="day-head">
+        <span class="day-num">DAY ${i+1}</span>
+        <span class="day-date">${info.md}<span class="wk">${info.wd}</span></span>
+      </div>
+      <input class="day-title" data-bind="day-title" data-date="${ds}" value="${esc(day.title)}" placeholder="今日主题（点击编辑）">
+      ${items}
+      <button class="add-item" data-act="add-item" data-date="${ds}">＋ 添加行程</button>
+    </div>`;
+  }).join('');
+}
+
+/* ================= 记账 ================= */
+function renderExpense(){
+  const selM = document.getElementById('exp-member');
+  const keepM = selM.value;
+  selM.innerHTML = state.members.map((m, i) => `<option value="${i}">${esc(m)}</option>`).join('');
+  if(keepM && +keepM < state.members.length) selM.value = keepM;
+
+  const selD = document.getElementById('exp-date');
+  const keepD = selD.value;
+  selD.innerHTML = DATES.map(ds => {
+    const i = dateInfo(ds);
+    return `<option value="${ds}">${i.md} ${i.wd}</option>`;
+  }).join('');
+  if(keepD) selD.value = keepD;
+
+  let total = 0;
+  const byMember = state.members.map(() => 0);
+  const cntMember = state.members.map(() => 0);
+  state.expenses.forEach(e => {
+    const c = toCNY(e.amount, e.currency);
+    total += c;
+    if(byMember[e.member] !== undefined){
+      byMember[e.member] += c;
+      cntMember[e.member]++;
+    }
+  });
+
+  document.getElementById('exp-stats').innerHTML = `
+    <div class="stat"><div class="lbl">总花费</div><div class="val">¥${fmt(total)}</div></div>
+    <div class="stat"><div class="lbl">人均</div><div class="val">¥${fmt(total / state.members.length)}</div></div>
+    <div class="stat"><div class="lbl">记录笔数</div><div class="val">${state.expenses.length}</div></div>
+  `;
+
+  document.getElementById('exp-members').innerHTML = state.members.map((m, i) => `
+    <div class="mstat ${selectedMember === i ? 'sel' : ''}" data-act="select-member" data-idx="${i}">
+      <div class="mname">${esc(m)}</div>
+      <div class="mval">¥${fmt(byMember[i])}</div>
+      <div class="msub">${cntMember[i]} 笔 · 点击看明细</div>
+    </div>`).join('');
+
+  const detailEl = document.getElementById('exp-detail');
+  if(selectedMember === null || selectedMember >= state.members.length){
+    detailEl.innerHTML = '';
+  } else {
+    detailEl.innerHTML = memberDetailHTML(selectedMember);
+  }
+
+  const groups = DATES.map(ds => {
+    const rows = state.expenses.filter(e => e.date === ds);
+    if(!rows.length) return '';
+    const sum = rows.reduce((a, e) => a + toCNY(e.amount, e.currency), 0);
+    const info = dateInfo(ds);
+    return `
+    <div class="day-group">
+      <div class="day-group-head">
+        <span>${info.md} ${info.wd}</span>
+        <span class="sum">¥${fmt(sum)}</span>
+      </div>
+      ${rows.map(e => expRow(e)).join('')}
+    </div>`;
+  }).join('');
+
+  document.getElementById('exp-list').innerHTML = groups ||
+    `<div class="card"><div class="empty">还没有消费记录，先去记一笔吧～</div></div>`;
+}
+function expRow(e){
+  const sym = e.currency === 'CNY' ? '¥' : '₩';
+  const cny = toCNY(e.amount, e.currency);
+  const showCNY = e.currency === 'KRW';
+  return `
+    <div class="exp-row">
+      <span class="tag">${esc(e.category)}</span>
+      <span class="who">${esc(state.members[e.member] || '?')}</span>
+      <span class="amt">${sym}${Number(e.amount).toLocaleString()}</span>
+      ${showCNY ? `<span class="cny">≈¥${fmt(cny)}</span>` : ''}
+      <span class="note">${esc(e.note)}</span>
+      <button class="del" data-act="exp-del" data-id="${e.id}">×</button>
+    </div>`;
+}
+function memberDetailHTML(i){
+  const rows = state.expenses.filter(e => e.member === i);
+  const byCat = {};
+  let total = 0;
+  rows.forEach(e => {
+    const c = toCNY(e.amount, e.currency);
+    total += c;
+    byCat[e.category] = (byCat[e.category] || 0) + c;
+  });
+  const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+
+  const head = `
+    <div class="md-head">
+      <div>
+        <div class="md-name">${esc(state.members[i])}</div>
+        <div class="md-sub">共 ${rows.length} 笔 · 合计 ¥${fmt(total)}</div>
+      </div>
+      <div class="seg">
+        <button class="seg-btn ${chartType === 'bar' ? 'active' : ''}" data-act="chart-type" data-type="bar">柱状图</button>
+        <button class="seg-btn ${chartType === 'pie' ? 'active' : ''}" data-act="chart-type" data-type="pie">饼图</button>
+      </div>
+    </div>`;
+
+  if(!entries.length){
+    return `<div class="card member-detail">${head}<div class="empty">这位成员还没有消费记录</div></div>`;
+  }
+
+  let chart = '';
+  if(chartType === 'bar'){
+    chart = `<div class="bars">${entries.map(([cat, amt]) => {
+      const pct = total ? amt / total * 100 : 0;
+      return `
+      <div class="bar-row">
+        <span class="bar-label">${esc(cat)}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${CAT_COLORS[cat] || '#94a3b8'}"></div></div>
+        <span class="bar-val">¥${fmt(amt)}</span>
+      </div>`;
+    }).join('')}</div>`;
+  } else {
+    let acc = 0;
+    const stops = entries.map(([cat, amt]) => {
+      const pct = total ? amt / total * 100 : 0;
+      const s = `${CAT_COLORS[cat] || '#94a3b8'} ${acc.toFixed(2)}% ${(acc + pct).toFixed(2)}%`;
+      acc += pct;
+      return s;
+    });
+    chart = `
+    <div class="pie-wrap">
+      <div class="pie" style="background:conic-gradient(${stops.join(',')})">
+        <div class="pie-hole"></div>
+      </div>
+      <div class="legend">
+        ${entries.map(([cat, amt]) => `
+          <div class="legend-row">
+            <span class="dot" style="background:${CAT_COLORS[cat] || '#94a3b8'}"></span>
+            <span class="lg-name">${esc(cat)}</span>
+            <span class="lg-val">¥${fmt(amt)}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  return `<div class="card member-detail">${head}${chart}</div>`;
+}
+
+/* ================= 心愿单 ================= */
+function renderWish(){
+  const sel = document.getElementById('wish-member');
+  const keep = sel.value;
+  sel.innerHTML = state.members.map((m, i) => `<option value="${i}">${esc(m)}</option>`).join('');
+  if(keep && +keep < state.members.length) sel.value = keep;
+
+  const allCNY = state.wishes.reduce((a, w) => a + toCNY(w.price, w.currency), 0);
+  const boughtCNY = state.wishes.filter(w => w.bought).reduce((a, w) => a + toCNY(w.price, w.currency), 0);
+
+  document.getElementById('wish-stats').innerHTML = `
+    <div class="stat"><div class="lbl">心愿总数</div><div class="val">${state.wishes.length}</div></div>
+    <div class="stat"><div class="lbl">总预算</div><div class="val">¥${fmt(allCNY)}</div></div>
+    <div class="stat"><div class="lbl">已购金额</div><div class="val">¥${fmt(boughtCNY)}</div></div>
+  `;
+
+  document.getElementById('wish-list').innerHTML = state.members.map((m, i) => {
+    const items = state.wishes.filter(w => w.member === i);
+    const budget = items.reduce((a, w) => a + toCNY(w.price, w.currency), 0);
+    const boughtCount = items.filter(w => w.bought).length;
+    const collapsed = collapsedMembers.has(i);
+    const arrow = collapsed ? '▸' : '▾';
+
+    let body = '';
+    if(!collapsed && items.length){
+      const catMap = new Map();
+      items.forEach(w => {
+        const c = w.category || '其他';
+        if(!catMap.has(c)) catMap.set(c, []);
+        catMap.get(c).push(w);
+      });
+      const orderedCats = WISH_CATEGORIES.filter(c => catMap.has(c))
+        .concat([...catMap.keys()].filter(c => !WISH_CATEGORIES.includes(c)));
+
+      body = orderedCats.map(cat => {
+        const catItems = catMap.get(cat);
+        const catKey = i + '|' + cat;
+        const catCollapsed = collapsedCats.has(catKey);
+        const catBudget = catItems.reduce((a, w) => a + toCNY(w.price, w.currency), 0);
+        const catArrow = catCollapsed ? '▸' : '▾';
+        const rows = catCollapsed ? '' : catItems.map(w => wishRow(w)).join('');
+        return `
+          <div class="wish-cat-head" data-act="toggle-cat" data-idx="${i}" data-cat="${esc(cat)}">
+            <span class="cat-arrow">${catArrow}</span>
+            <span>${esc(cat)}</span>
+            <span style="font-weight:400;color:var(--muted);font-size:11.5px;">${catItems.length}件 · ¥${fmt(catBudget)}</span>
+          </div>
+          <div class="wish-cat-body" style="${catCollapsed ? 'display:none' : ''}">${rows}</div>
+        `;
+      }).join('');
+    } else if(!collapsed && !items.length){
+      body = `<div class="empty">还没有想买的东西～</div>`;
+    }
+
+    return `
+    <div class="wish-card">
+      <div class="wish-head" data-act="toggle-member" data-idx="${i}">
+        <span class="wish-arrow">${arrow}</span>
+        <span class="avatar">${esc(m.slice(0, 1) || '?')}</span>
+        <span class="wn">${esc(m)}</span>
+        <span class="wsum">${items.length ? `预算 ¥${fmt(budget)} · 已买 ${boughtCount}/${items.length}` : ''}</span>
+      </div>
+      ${body}
+    </div>`;
+  }).join('');
+}
+function wishRow(w){
+  const sym = w.currency === 'CNY' ? '¥' : '₩';
+  const editing = editingWish === w.id;
+
+  const row = `
+    <div class="wish-item ${w.bought ? 'bought' : ''}">
+      <input type="checkbox" data-bind="wish-bought" data-id="${w.id}" ${w.bought ? 'checked' : ''}>
+      <span class="wname">
+        ${w.image ? `<img class="wish-thumb" src="${esc(w.image)}" alt="">` : ''}
+        <span class="wcat">${esc(w.category || '其他')}</span>${esc(w.name)}
+        ${w.note ? `<span class="wnote">${esc(w.note)}</span>` : ''}
+      </span>
+      <span class="wprice">${sym}${Number(w.price).toLocaleString()}</span>
+      <button class="icon-btn" data-act="wish-edit" data-id="${w.id}" title="编辑">✎</button>
+      <button class="del" data-act="wish-del" data-id="${w.id}" title="删除">×</button>
+    </div>`;
+
+  if(!editing) return row;
+
+  return row + `
+    <div class="wish-edit">
+      <div class="form-grid">
+        <input class="fld" data-ef="name" value="${esc(w.name)}" placeholder="商品名称">
+        <input class="fld" data-ef="price" type="number" value="${w.price}" placeholder="价格" min="0" inputmode="decimal">
+        <select class="fld" data-ef="currency">
+          <option value="KRW" ${w.currency === 'KRW' ? 'selected' : ''}>₩ 韩元</option>
+          <option value="CNY" ${w.currency === 'CNY' ? 'selected' : ''}>¥ 人民币</option>
+        </select>
+        <select class="fld" data-ef="category">
+          ${WISH_CATEGORIES.map(c => `<option ${w.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+        <input class="fld" data-ef="note" value="${esc(w.note)}" placeholder="备注（在哪买 / 型号等）">
+      </div>
+      <div class="edit-img-row">
+        <input type="hidden" data-ef="image" value="${esc(w.image || '')}">
+        <img class="edit-preview" src="${esc(w.image || '')}" style="${w.image ? '' : 'display:none;'}" alt="">
+        <input class="fld" type="file" data-ef="image-file" accept="image/*" style="flex:1; padding:6px; min-height:38px;">
+        <button type="button" class="btn-outline" data-act="wish-remove-image" style="flex:none; padding:8px 10px; min-height:38px;">移除图片</button>
+      </div>
+      <div class="edit-actions">
+        <button class="btn-primary" data-act="wish-save" data-id="${w.id}">保存修改</button>
+        <button class="btn-outline" data-act="wish-cancel">取消</button>
+      </div>
+    </div>`;
+}
+
+/* ================= 行李清单 ================= */
+function renderPacking(){
+  const members = state.members;
+  const head = `<tr>
+    <th class="pk-item-col">物品</th>
+    ${members.map(m => `<th>${esc(m)}</th>`).join('')}
+  </tr>`;
+
+  const rows = state.packing.map(it => {
+    const marks = packMarks(it);
+    const cells = members.map((_, mi) => {
+      const st = marks[mi];
+      const sym = st === 'yes' ? '✔' : st === 'no' ? '✕' : '○';
+      const cls = st === 'yes' ? 'yes' : st === 'no' ? 'no' : '';
+      return `<td class="pk-cell">
+        <button class="cell-btn ${cls}" data-act="cell-cycle" data-id="${it.id}" data-mi="${mi}" title="点击切换">${sym}</button>
+      </td>`;
+    }).join('');
+
+    return `<tr>
+      <td class="pk-item-col">
+        <div class="pk-item-wrap">
+          <input class="pk-name" data-bind="pack-name" data-id="${it.id}" value="${esc(it.name)}" placeholder="物品名称">
+          <button class="del pk-del" data-act="pack-del" data-id="${it.id}" title="删除">×</button>
+        </div>
+      </td>
+      ${cells}
+    </tr>`;
+  }).join('');
+
+  const sums = members.map((_, mi) => {
+    let c = 0;
+    state.packing.forEach(it => { if(packMarks(it)[mi] === 'yes') c++; });
+    return c;
+  });
+  const sumRow = `<tr class="pk-sum-row">
+    <td class="pk-item-col">已带件数</td>
+    ${sums.map(s => `<td>${s}</td>`).join('')}
+  </tr>`;
+
+  const tableEl = document.getElementById('packing-table');
+  if(tableEl){
+    tableEl.innerHTML = `
+      <table class="pack-table">
+        <thead>${head}</thead>
+        <tbody>${rows || `<tr><td colspan="${members.length + 1}" class="empty">还没有物品，在上面添加吧～</td></tr>`}</tbody>
+        <tfoot>${sumRow}</tfoot>
+      </table>`;
+  }
+
+  let yesCount = 0, noCount = 0;
+  state.packing.forEach(it => packMarks(it).forEach(v => {
+    if(v === 'yes') yesCount++;
+    if(v === 'no') noCount++;
+  }));
+  const totalSlots = state.packing.length * members.length;
+
+  const statsEl = document.getElementById('pack-stats');
+  if(statsEl){
+    statsEl.innerHTML = `
+      <div class="stat"><div class="lbl">物品数</div><div class="val">${state.packing.length}</div></div>
+      <div class="stat"><div class="lbl">已认领</div><div class="val">${yesCount}</div></div>
+      <div class="stat"><div class="lbl">待确定</div><div class="val">${totalSlots - yesCount - noCount}</div></div>
+    `;
+  }
+}
+
+/* ================= 设置 ================= */
+function renderSettings(){
+  document.getElementById('member-inputs').innerHTML = state.members.map((m, i) => `
+    <input class="fld" data-bind="member-name" data-idx="${i}" value="${esc(m)}" placeholder="成员 ${i+1}">
+  `).join('');
+  document.getElementById('rate-input').value = state.rate;
+}
+function initFormOptions(){
+  const catSel = document.getElementById('wish-category');
+  catSel.innerHTML = WISH_CATEGORIES.map(c => `<option>${c}</option>`).join('');
+}
+function renderAll(){
+  renderItinerary();
+  renderExpense();
+  renderWish();
+  renderPacking();
+  renderSettings();
+  renderCountdown();
+}
+
+/* ================= 输入事件 ================= */
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  const bind = el.dataset.bind;
+  if(!bind) return;
+  if(bind === 'day-title'){
+    ensureDay(el.dataset.date).title = el.value; save();
+  } else if(bind === 'item-time'){
+    ensureDay(el.dataset.date).items[+el.dataset.idx].time = el.value; save();
+  } else if(bind === 'item-text'){
+    ensureDay(el.dataset.date).items[+el.dataset.idx].text = el.value; save();
+  } else if(bind === 'member-name'){
+    state.members[+el.dataset.idx] = el.value; save();
+  } else if(bind === 'rate'){
+    const v = parseFloat(el.value);
+    if(v > 0){ state.rate = v; save(); }
+  } else if(bind === 'pack-name'){
+    const it = state.packing.find(x => x.id === el.dataset.id);
+    if(it){ it.name = el.value; save(); }
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  /* 图片文件处理 */
+  if(el.type === 'file'){
+    if(el.id === 'wish-image'){
+      const file = el.files[0];
+      if(!file) return;
+      compressImage(file, 600, 0.7, dataUrl => {
+        pendingWishImage = dataUrl;
+        const prev = document.getElementById('wish-image-preview');
+        prev.innerHTML = `<img class="wish-thumb" src="${dataUrl}" alt="">
+          <button type="button" class="btn-outline" data-act="add-clear-image" style="width:auto;padding:6px 10px;flex:none;min-height:38px;">清除图片</button>`;
+      });
+      return;
+    }
+    if(el.dataset.ef === 'image-file'){
+      const file = el.files[0];
+      if(!file) return;
+      const box = el.closest('.wish-edit');
+      if(!box) return;
+      compressImage(file, 600, 0.7, dataUrl => {
+        const hidden = box.querySelector('[data-ef="image"]');
+        if(hidden) hidden.value = dataUrl;
+        const preview = box.querySelector('.edit-preview');
+        if(preview){ preview.src = dataUrl; preview.style.display = 'block'; }
+      });
+      return;
+    }
+  }
+
+  const bind = el.dataset.bind;
+  if(bind === 'transit-type'){
+    const day = ensureDay(el.dataset.date);
+    const item = day.items[+el.dataset.idx];
+    item.transport = item.transport || {type:'', duration:0, line:''};
+    item.transport.type = el.value;
+    if(el.value !== 'subway') item.transport.line = '';
+    if(!el.value) item.transport.duration = 0;
+    save(); renderItinerary();
+  } else if(bind === 'transit-duration'){
+    const day = ensureDay(el.dataset.date);
+    const item = day.items[+el.dataset.idx];
+    item.transport = item.transport || {type:'', duration:0, line:''};
+    item.transport.duration = +el.value;
+    save();
+  } else if(bind === 'transit-line'){
+    const day = ensureDay(el.dataset.date);
+    const item = day.items[+el.dataset.idx];
+    item.transport = item.transport || {type:'', duration:0, line:''};
+    item.transport.line = el.value;
+    save();
+  } else if(bind === 'member-name'){
+    state.members[+el.dataset.idx] = el.value || `成员${+el.dataset.idx + 1}`;
+    save(); renderExpense(); renderWish(); renderPacking();
+  } else if(bind === 'rate'){
+    const v = parseFloat(el.value);
+    state.rate = (v > 0) ? v : 190;
+    save(); renderExpense(); renderWish();
+  } else if(bind === 'wish-bought'){
+    const w = state.wishes.find(x => x.id === el.dataset.id);
+    if(w){ w.bought = el.checked; save(); renderWish(); }
+  }
+});
+
+/* ================= 点击事件 ================= */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+
+  if(act === 'add-item'){
+    ensureDay(el.dataset.date).items.push({ time:'', text:'', transport:{type:'',duration:0,line:''} });
+    save(); renderItinerary();
+  } else if(act === 'del-item'){
+    ensureDay(el.dataset.date).items.splice(+el.dataset.idx, 1);
+    save(); renderItinerary();
+  } else if(act === 'exp-add'){
+    const amount = parseFloat(document.getElementById('exp-amount').value);
+    if(!amount || amount <= 0){ alert('请输入正确的金额'); return; }
+    state.expenses.push({
+      id: uid(),
+      member: +document.getElementById('exp-member').value,
+      date: document.getElementById('exp-date').value,
+      category: document.getElementById('exp-cat').value,
+      amount: amount,
+      currency: document.getElementById('exp-currency').value,
+      note: document.getElementById('exp-note').value.trim()
+    });
+    save();
+    document.getElementById('exp-amount').value = '';
+    document.getElementById('exp-note').value = '';
+    renderExpense();
+  } else if(act === 'exp-del'){
+    state.expenses = state.expenses.filter(x => x.id !== el.dataset.id);
+    save(); renderExpense();
+  } else if(act === 'select-member'){
+    const i = +el.dataset.idx;
+    selectedMember = (selectedMember === i) ? null : i;
+    renderExpense();
+  } else if(act === 'chart-type'){
+    chartType = el.dataset.type;
+    renderExpense();
+  } else if(act === 'wish-add'){
+    const name = document.getElementById('wish-name').value.trim();
+    const price = parseFloat(document.getElementById('wish-price').value);
+    if(!name){ alert('请输入商品名称'); return; }
+    const memberIdx = +document.getElementById('wish-member').value;
+    const category = document.getElementById('wish-category').value;
+    state.wishes.push({
+      id: uid(),
+      member: memberIdx,
+      name: name,
+      category: category,
+      price: isNaN(price) ? 0 : price,
+      currency: document.getElementById('wish-currency').value,
+      note: document.getElementById('wish-note').value.trim(),
+      image: pendingWishImage || '',
+      bought: false
+    });
+    collapsedMembers.delete(memberIdx);
+    collapsedCats.delete(memberIdx + '|' + category);
+    save();
+    document.getElementById('wish-name').value = '';
+    document.getElementById('wish-price').value = '';
+    document.getElementById('wish-note').value = '';
+    pendingWishImage = '';
+    document.getElementById('wish-image-preview').innerHTML = '';
+    document.getElementById('wish-image').value = '';
+    renderWish();
+  } else if(act === 'wish-del'){
+    state.wishes = state.wishes.filter(x => x.id !== el.dataset.id);
+    if(editingWish === el.dataset.id) editingWish = null;
+    save(); renderWish();
+  } else if(act === 'wish-edit'){
+    editingWish = el.dataset.id;
+    renderWish();
+  } else if(act === 'wish-cancel'){
+    editingWish = null;
+    renderWish();
+  } else if(act === 'wish-save'){
+    const id = el.dataset.id;
+    const w = state.wishes.find(x => x.id === id);
+    const box = el.closest('.wish-edit');
+    if(w && box){
+      const nameVal = box.querySelector('[data-ef="name"]').value.trim();
+      w.name = nameVal || w.name;
+      const p = parseFloat(box.querySelector('[data-ef="price"]').value);
+      w.price = isNaN(p) ? 0 : p;
+      w.currency = box.querySelector('[data-ef="currency"]').value;
+      w.category = box.querySelector('[data-ef="category"]').value;
+      w.note = box.querySelector('[data-ef="note"]').value.trim();
+      const hiddenImg = box.querySelector('[data-ef="image"]');
+      w.image = hiddenImg ? hiddenImg.value : '';
+      editingWish = null;
+      save(); renderWish();
+    }
+  } else if(act === 'wish-remove-image'){
+    const box = el.closest('.wish-edit');
+    if(box){
+      const hidden = box.querySelector('[data-ef="image"]');
+      if(hidden) hidden.value = '';
+      const preview = box.querySelector('.edit-preview');
+      if(preview){ preview.src = ''; preview.style.display = 'none'; }
+      const fileInp = box.querySelector('[data-ef="image-file"]');
+      if(fileInp) fileInp.value = '';
+    }
+  } else if(act === 'add-clear-image'){
+    pendingWishImage = '';
+    const prev = document.getElementById('wish-image-preview');
+    if(prev) prev.innerHTML = '';
+    const fileInp = document.getElementById('wish-image');
+    if(fileInp) fileInp.value = '';
+  } else if(act === 'toggle-member'){
+    const i = +el.dataset.idx;
+    if(collapsedMembers.has(i)) collapsedMembers.delete(i);
+    else collapsedMembers.add(i);
+    renderWish();
+  } else if(act === 'toggle-cat'){
+    const i = +el.dataset.idx;
+    const cat = el.dataset.cat;
+    const key = i + '|' + cat;
+    if(collapsedCats.has(key)) collapsedCats.delete(key);
+    else collapsedCats.add(key);
+    renderWish();
+  } else if(act === 'pack-add'){
+    const inp = document.getElementById('pack-new');
+    const name = inp.value.trim();
+    if(!name){ alert('请输入物品名称'); return; }
+    state.packing.push({
+      id: uid(),
+      name: name,
+      marks: state.members.map(() => null)
+    });
+    save();
+    inp.value = '';
+    renderPacking();
+  } else if(act === 'pack-del'){
+    state.packing = state.packing.filter(x => x.id !== el.dataset.id);
+    save(); renderPacking();
+  } else if(act === 'cell-cycle'){
+    const it = state.packing.find(x => x.id === el.dataset.id);
+    if(it){
+      const marks = packMarks(it);
+      const mi = +el.dataset.mi;
+      const cur = marks[mi];
+      marks[mi] = cur === 'yes' ? 'no' : (cur === 'no' ? null : 'yes');
+      save(); renderPacking();
+    }
+  } else if(act === 'export'){
+    save();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'korea-trip-2027.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  } else if(act === 'clear'){
+    if(confirm('确定清空所有数据吗？此操作不可恢复。')){
+      state = defaultState();
+      selectedMember = null;
+      editingWish = null;
+      collapsedMembers.clear();
+      collapsedCats.clear();
+      pendingWishImage = '';
+      save();
+      renderAll();
+    }
+  }
+});
+
+document.getElementById('pack-new').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    document.querySelector('[data-act="pack-add"]').click();
+  }
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.getElementById('import-file').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      state = Object.assign(defaultState(), data);
+      if(!Array.isArray(state.packing)) state.packing = defaultPacking();
+      selectedMember = null;
+      editingWish = null;
+      collapsedMembers.clear();
+      collapsedCats.clear();
+      pendingWishImage = '';
+      save();
+      renderAll();
+      alert('导入成功！');
+    }catch(err){
+      alert('文件格式有误，请选择导出的 JSON 文件。');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(f);
+});
+
+/* ================= 启动 ================= */
+initFormOptions();
+state = load();
+renderAll();
+</script>
+</body>
+</html>
