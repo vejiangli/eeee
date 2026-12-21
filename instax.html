@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 韩国行 · 旅行攻略</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:#4a7cff;--bg:#f4f6fb;--t:#1e2433;--m:#8a93a8;--l:#e6eaf3;--r:16px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t);font-size:15px;line-height:1.5;overflow-x:hidden}
+button,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px 16px 80px}
+.hero{border-radius:24px;padding:26px 22px;background:linear-gradient(135deg,#3d6bff,#6a5cff 55%,#ff6f91);color:#fff;box-shadow:0 14px 34px rgba(74,124,255,.3)}
+.badge{display:inline-block;background:rgba(255,255,255,.22);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:12px}
+.hero h1{margin:0 0 6px;font-size:25px}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.cd{margin-top:16px;display:inline-block;background:rgba(255,255,255,.18);padding:8px 14px;border-radius:14px;font-size:14px}
+.cd strong{font-size:20px;margin:0 3px}
+.sync{margin-top:10px;font-size:12px;color:var(--m);background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 2px 10px rgba(30,36,51,.04)}
+.sync.ok{color:#16a34a}.sync.warn{color:#d97706}
+.tabs{display:flex;gap:8px;margin:16px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:76px;border:0;cursor:pointer;font-family:inherit;background:#fff;color:var(--m);font-size:13.5px;font-weight:600;padding:12px 6px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 10px rgba(30,36,51,.05)}
+.tab.on{background:linear-gradient(135deg,#4a7cff,#6a5cff);color:#fff;box-shadow:0 8px 20px rgba(74,124,255,.32)}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 2px 14px rgba(30,36,51,.06);margin-bottom:14px}
+.ct{margin:0 0 12px;font-size:15px;font-weight:700}
+.fld{font-family:inherit;font-size:14px;color:var(--t);border:1px solid var(--l);background:#fafbfe;border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
+.fld:focus{outline:0;border-color:var(--p);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.btn{width:100%;margin-top:12px;border:0;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#4a7cff,#6a5cff);color:#fff;padding:12px;border-radius:12px;font-size:14px;font-weight:600;min-height:44px}
+.day{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 2px 14px rgba(30,36,51,.06);margin-bottom:14px}
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dn{background:linear-gradient(135deg,#4a7cff,#6a5cff);color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:9px}
+.dd{font-size:15px;font-weight:700}.dd span{color:var(--m);font-weight:500;font-size:13px;margin-left:6px}
+.dt{width:100%;border:0;border-bottom:1px dashed var(--l);background:transparent;padding:6px 2px 8px;font-size:14px;font-family:inherit;margin-bottom:10px}
+.dt:focus{outline:0;border-bottom-color:var(--p)}
+.ib{margin-bottom:12px}
+.it{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.it .a{width:76px;flex:none}.it .b{flex:1;min-width:0}
+.del{flex:none;width:30px;height:30px;border:0;cursor:pointer;background:#fff0f3;color:#ff5c7a;border-radius:9px;font-size:16px;font-family:inherit}
+.edit{flex:none;width:30px;height:30px;border:0;cursor:pointer;background:#f2f5fb;color:var(--m);border-radius:9px;font-size:13px;font-family:inherit}
+.tr{display:flex;gap:6px;flex-wrap:wrap}
+.tr .fld{flex:1 1 90px;font-size:12.5px;padding:7px 8px;min-height:36px}
+.add{width:100%;border:1px dashed #cbd5ea;background:transparent;font-family:inherit;color:var(--p);padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:4px;min-height:42px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.st{background:#fff;border-radius:14px;padding:13px;box-shadow:0 2px 14px rgba(30,36,51,.06)}
+.st .l{font-size:12px;color:var(--m);margin-bottom:4px}.st .v{font-size:18px;font-weight:700}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.ms{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 14px rgba(30,36,51,.06);cursor:pointer;border:2px solid transparent}
+.ms.sel{border-color:var(--p);background:#f5f8ff}
+.ms .n{font-size:12px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms .v{font-size:16px;font-weight:700;margin-top:2px}
+.ms .s{font-size:11px;color:var(--m)}
+.md{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.md h4{margin:0;font-size:16px}.md p{margin:2px 0 0;font-size:12px;color:var(--m)}
+.seg{display:flex;background:#f2f5fb;border-radius:10px;padding:3px;gap:2px}
+.sb{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:600;color:var(--m);padding:6px 12px;border-radius:8px;cursor:pointer}
+.sb.on{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.br{display:flex;align-items:center;gap:10px;font-size:13px}
+.bl{width:48px;color:var(--m);flex:none}
+.bt{flex:1;height:16px;background:#f2f5fb;border-radius:8px;overflow:hidden}
+.bf{height:100%;border-radius:8px;min-width:2px}
+.bv{width:72px;text-align:right;font-weight:700;flex:none}
+.pw{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pie{position:relative;width:140px;height:140px;border-radius:50%;flex:none}
+.pie::after{content:"";position:absolute;inset:26%;background:#fff;border-radius:50%}
+.lg{flex:1;min-width:140px;display:flex;flex-direction:column;gap:8px}
+.lr{display:flex;align-items:center;gap:8px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}.lr span:nth-child(2){flex:1}
+.dg{background:#fff;border-radius:var(--r);padding:14px 16px;box-shadow:0 2px 14px rgba(30,36,51,.06);margin-bottom:12px}
+.dgh{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--l);margin-bottom:4px}
+.dgh span:last-child{color:var(--p)}
+.er{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f5fa;font-size:13px}
+.er:last-child{border-bottom:0}
+.tag{background:#eef3ff;color:var(--p);padding:3px 7px;border-radius:7px;font-size:11px;font-weight:600;flex:none}
+.who{font-weight:600;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.amt{font-weight:700;flex:none}.cny{color:var(--m);font-size:12px;flex:none}
+.note{flex:1;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wc{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 2px 14px rgba(30,36,51,.06);margin-bottom:12px}
+.wh{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;user-select:none;margin-bottom:8px}
+.ar{width:16px;text-align:center;color:var(--m);font-size:13px;flex:none}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4a7cff,#6a5cff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.wn{font-weight:700;font-size:15px;flex:1}
+.ws{font-size:12px;color:var(--p);font-weight:600}
+.ch{display:flex;align-items:center;gap:6px;padding:9px 4px;font-size:12.5px;font-weight:700;color:var(--m);cursor:pointer;user-select:none;border-bottom:1px solid var(--l);margin-top:4px}
+.wi{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f2f5fa;font-size:14px}
+.wi:last-child{border-bottom:0}
+.wi input[type=checkbox]{width:18px;height:18px;accent-color:var(--p);flex:none}
+.wib{flex:1;min-width:0;overflow-wrap:anywhere}
+.wi.done .wib{text-decoration:line-through;color:var(--m)}
+.cat{display:inline-block;background:#eef3ff;color:var(--p);font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:5px;margin-right:5px}
+.wp{font-weight:600;color:var(--p);font-size:13px;flex:none}
+.wnt{font-size:12px;color:var(--m);display:block}
+.thumb{width:42px;height:42px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:4px;border:1px solid var(--l)}
+.we{margin:2px 0 14px;padding:12px;background:#f8faff;border-radius:12px;border:1px solid #e6ecf8}
+.ei{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.prev{width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid var(--l);flex:none}
+.ea{display:flex;gap:8px;margin-top:10px}
+.ea .btn{margin-top:0;flex:1}
+.bo{flex:1;border:1px solid var(--l);background:#fff;color:var(--t);padding:10px;border-radius:12px;font-size:14px;cursor:pointer;font-family:inherit;text-align:center;min-height:44px}
+.bd{flex:1;border:1px solid #ffd0d8;background:#fff5f7;color:#e34a6a;padding:10px;border-radius:12px;font-size:14px;cursor:pointer;font-family:inherit;min-height:44px}
+.hint{font-size:12px;color:var(--m);margin:0 0 10px;background:#fff;border-radius:10px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,36,51,.04)}
+.pw2{background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 2px 14px rgba(30,36,51,.06);margin-bottom:14px;overflow-x:auto}
+.pkt{width:100%;border-collapse:separate;border-spacing:0;min-width:520px}
+.pkt th{font-size:12px;color:var(--m);font-weight:600;padding:8px 4px;text-align:center;border-bottom:1px solid var(--l)}
+.pkt th:first-child{text-align:left;width:150px}
+.pkt th:not(:first-child){width:58px}
+.pkt td{padding:6px 3px;border-bottom:1px solid #f2f5fa;text-align:center}
+.pk{display:flex;align-items:center;gap:3px}
+.pkn{flex:1;min-width:0;border:1px solid transparent;background:transparent;font-family:inherit;font-size:13.5px;padding:6px 5px;border-radius:8px}
+.pkn:focus{outline:0;border-color:var(--p);background:#fff}
+.cb{width:38px;height:38px;border-radius:10px;border:1px solid var(--l);background:#fafbfe;font-size:16px;cursor:pointer;font-family:inherit;color:#c0c8d8;padding:0}
+.cb.y{background:#e9fbf0;border-color:#b6f0cc;color:#16a34a;font-weight:700}
+.cb.n{background:#fff0f3;border-color:#ffd0d8;color:#e34a6a;font-weight:700}
+.pks td{font-size:12px;color:var(--m);font-weight:600;padding-top:8px;border-bottom:0}
+.empty{color:#b3bccd;font-size:13px;padding:8px 0;text-align:center}
+.rr{display:flex;align-items:center;gap:10px;font-size:14px}.rr .fld{width:96px}
+.brw{display:flex;gap:10px;flex-wrap:wrap}
+.snaps{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.snap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--l);border-radius:12px;background:#fafbfe;font-size:12.5px}
+.snap b{display:block;font-size:13px;margin-bottom:2px}
+.snap small{color:var(--m)}
+@media(max-width:520px){
+.app{padding:10px 10px 70px}
+.hero{padding:20px 16px;border-radius:20px}.hero h1{font-size:21px}
+.tabs{gap:6px}.tab{min-width:64px;font-size:12px;padding:11px 4px}
+.card{padding:14px;border-radius:14px}
+.fld{font-size:16px}.dt{font-size:16px}
+.grid{grid-template-columns:1fr;gap:8px}
+.day{padding:14px}.it .a{width:62px}
+.del,.edit{width:34px;height:34px}
+.tr .fld{flex:1 1 100%}
+.sg{grid-template-columns:repeat(3,1fr);gap:8px}.st{padding:11px}.st .v{font-size:15px}
+.mg{grid-template-columns:repeat(2,1fr);gap:8px}
+.er{flex-wrap:wrap;gap:6px}.er .note{order:5;flex-basis:100%;white-space:normal}
+.pie{width:118px;height:118px}
+.wc{padding:14px}.thumb{width:36px;height:36px}
+.wi input[type=checkbox]{width:20px;height:20px}
+.ea{flex-direction:column}
+.pkt{min-width:340px}.pkt th:first-child{width:100px}.pkt th:not(:first-child){width:42px;font-size:11px}
+.cb{width:36px;height:36px}
+.brw>*{flex:1 1 100%}
+.snap{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+<div class="badge">韩国 · 5人同行</div>
+<h1>2027 冬季韩国行</h1>
+<p>2027年1月25日 — 1月30日 · 6天5晚 · 首尔</p>
+<div class="cd" id="cd"></div>
+<div class="sync" id="sync">正在连接多人同步...</div>
+</header>
+<nav class="tabs">
+<button class="tab" data-tab="pack">行李清单</button>
+<button class="tab on" data-tab="trip">行程</button>
+<button class="tab" data-tab="exp">记账</button>
+<button class="tab" data-tab="wish">心愿单</button>
+<button class="tab" data-tab="set">设置</button>
+</nav>
+<main>
+<section class="panel" id="p-pack">
+<p class="hint">点单元格循环切换：&#10004; / &#10006; / &#9675;</p>
+<div class="card">
+<h3 class="ct">添加物品</h3>
+<div class="grid"><input id="packNew" class="fld" placeholder="物品名称，如：护照 / 转换插头 / 保暖外套"></div>
+<button class="btn" data-act="packAdd">添加物品</button>
+</div>
+<div class="sg" id="packStats"></div>
+<div class="pw2" id="packTable"></div>
+</section>
+<section class="panel on" id="p-trip"><div id="trip"></div></section>
+<section class="panel" id="p-exp">
+<div class="card">
+<h3 class="ct">添加消费记录</h3>
+<div class="grid">
+<select id="expM" class="fld"></select>
+<select id="expD" class="fld"></select>
+<select id="expC" class="fld"><option>餐饮</option><option>交通</option><option>购物</option><option>门票</option><option>住宿</option><option>其他</option></select>
+<input id="expA" class="fld" type="number" placeholder="金额" min="0" inputmode="decimal">
+<select id="expCur" class="fld"><option value="KRW">&#8361; 韩元</option><option value="CNY">&#165; 人民币</option></select>
+<input id="expN" class="fld" placeholder="备注（选填）">
+</div>
+<button class="btn" data-act="expAdd">添加记录</button>
+</div>
+<div class="sg" id="expStats"></div>
+<div class="mg" id="expMem"></div>
+<div id="expDetail"></div>
+<div id="expList"></div>
+</section>
+<section class="panel" id="p-wish">
+<div class="card">
+<h3 class="ct">添加心愿商品</h3>
+<div class="grid">
+<select id="wishM" class="fld"></select>
+<input id="wishN" class="fld" placeholder="商品名称">
+<select id="wishC" class="fld"></select>
+<input id="wishP" class="fld" type="number" placeholder="预估价格" min="0" inputmode="decimal">
+<select id="wishCur" class="fld"><option value="KRW">&#8361; 韩元</option><option value="CNY">&#165; 人民币</option></select>
+<input id="wishNote" class="fld" placeholder="在哪买 / 备注">
+<input id="wishImg" class="fld" type="file" accept="image/*">
+</div>
+<div id="wishPrev" style="margin-top:8px"></div>
+<button class="btn" data-act="wishAdd">添加心愿</button>
+</div>
+<div class="sg" id="wishStats"></div>
+<div id="wishList"></div>
+</section>
+<section class="panel" id="p-set">
+<div class="card"><h3 class="ct">成员名字</h3><div class="grid" id="memIn"></div></div>
+<div class="card">
+<h3 class="ct">汇率设置</h3>
+<div class="rr"><span>1 人民币 =</span><input id="rate" class="fld" type="number" data-bind="rate" min="1" inputmode="decimal"><span>韩元</span></div>
+<p class="hint" style="margin-top:10px">默认按 1 CNY 约等于 190 KRW 折算。</p>
+</div>
+<div class="card">
+<h3 class="ct">数据安全与备份</h3>
+<div class="brw">
+<button class="bo" data-act="export">立即导出备份</button>
+<label class="bo" style="display:flex;align-items:center;justify-content:center">导入备份<input type="file" id="impFile" accept=".json" hidden></label>
+<button class="bd" data-act="clear">清空数据</button>
+</div>
+<p class="hint" style="margin-top:10px">每次修改会自动在本机留快照。哪怕同步通道隔夜被清空，也不会让空白手机把您的记录盖掉。下面可以一键恢复历史版本。</p>
+<div class="snaps" id="snapList"></div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const KEY='korea-trip-2027-v1';
+const SNAP_KEY='korea-trip-2027-snaps';
+const IMG_KEY='korea-trip-2027-imgs';
+const DATES=['2027-01-25','2027-01-26','2027-01-27','2027-01-28','2027-01-29','2027-01-30'];
+const WK=['周日','周一','周二','周三','周四','周五','周六'];
+const CC={'餐饮':'#ff8a4c','交通':'#4a7cff','购物':'#ff5c7a','门票':'#8b5cf6','住宿':'#22c55e','其他':'#94a3b8'};
+const TT=[{v:'',l:'方式'},{v:'walk',l:'步行'},{v:'subway',l:'地铁'},{v:'bus',l:'公交'},{v:'taxi',l:'打车'}];
+const SL=['1号线','2号线','3号线','4号线','5号线','6号线','7号线','8号线','9号线','机场快线 AREX','京义中央线','新盆唐线','水仁盆唐线','其他'];
+const DUR=Array.from({length:37},(_,i)=>i*5);
+const WC=['化妆品','护肤品','服饰','鞋包','数码','食品','保健品','纪念品','其他'];
+const YEN='\u00a5',WON='\u20a9';
+const TOPIC='korea_trip_2027_five_people_room_9f8e7d6c5b4a/state';
+const IMG_TOPIC=TOPIC+'/img';
+const MID='u'+Math.random().toString(36).slice(2,9);
+let state,localTs=0,pendingImg='',selM=null,chart='bar',editW=null,colM=new Set(),colC=new Set();
+let mq=null,pubT=null,seedT=null,gotCloud=false,busy=false,imgCache={};
+function di(ds){const p=ds.split('-').map(Number);return{md:p[1]+'月'+p[2]+'日',wd:WK[new Date(p[0],p[1]-1,p[2]).getDay()]}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Math.round(isFinite(n)?n:0).toLocaleString('zh-CN')}
+function defTrip(){
+const it=(t,x,tr)=>({time:t,text:x,transport:tr||{type:'',duration:0,line:''}});
+return{
+'2027-01-25':{title:'出发 · 抵达首尔',items:[it('09:00','机场集合，办理值机与托运'),it('12:30','飞抵仁川国际机场，入境取行李，办 T-money 交通卡'),it('15:30','AREX 机场快线到首尔站，酒店 Check-in',{type:'subway',duration:45,line:'机场快线 AREX'}),it('18:00','明洞逛街 + 晚餐（烤肉 / 部队锅）',{type:'subway',duration:20,line:'4号线'})]},
+'2027-01-26':{title:'明洞 · 南山首尔塔',items:[it('10:00','明洞换钱 + 逛街（免税店 / 药妆 / 服饰）',{type:'walk',duration:10,line:''}),it('13:00','午餐：明洞小吃街',{type:'walk',duration:5,line:''}),it('15:30','南山公园到 N首尔塔（日落 + 夜景）',{type:'bus',duration:15,line:''}),it('19:00','晚餐，回酒店休息',{type:'taxi',duration:20,line:''})]},
+'2027-01-27':{title:'景福宫 · 北村 · 三清洞',items:[it('09:30','景福宫（穿韩服免门票）+ 守门将换岗仪式',{type:'subway',duration:30,line:'3号线'}),it('12:00','土俗村参鸡汤 午餐',{type:'walk',duration:10,line:''}),it('14:00','北村韩屋村到三清洞咖啡街',{type:'walk',duration:15,line:''}),it('18:00','仁寺洞晚餐，传统茶屋',{type:'subway',duration:15,line:'3号线'})]},
+'2027-01-28':{title:'江南 · 汉南洞 · 梨泰院',items:[it('10:30','江南 COEX 星空图书馆 / 现代百货',{type:'subway',duration:40,line:'2号线'}),it('13:00','午餐：江南烤肉',{type:'walk',duration:8,line:''}),it('15:00','汉南洞设计师小店 + 咖啡',{type:'taxi',duration:15,line:''}),it('19:00','梨泰院晚餐 + 酒吧街',{type:'subway',duration:25,line:'6号线'})]},
+'2027-01-29':{title:'弘大 · 购物日',items:[it('11:00','弘大商圈（服装 / 化妆品 / 潮牌）',{type:'subway',duration:30,line:'2号线'}),it('13:00','午餐：弘大炸鸡',{type:'walk',duration:5,line:''}),it('15:00','乐天 / 新世界免税店补货',{type:'subway',duration:35,line:'2号线'}),it('19:00','弘大街头表演 + 最后一顿大餐',{type:'taxi',duration:20,line:''})]},
+'2027-01-30':{title:'返程',items:[it('09:00','退房，寄存行李 / 机场大巴',{type:'bus',duration:20,line:''}),it('11:30','仁川机场，办理退税与值机',{type:'subway',duration:60,line:'机场快线 AREX'}),it('14:00','登机返程')]}
+}}
+function defPack(){return ['护照和签证','转换插头','充电宝','保暖外套','常用药品','洗漱用品','现金和信用卡'].map(n=>({id:uid(),name:n,marks:[null,null,null,null,null]}))}
+function defState(){return{members:['成员1','成员2','成员3','成员4','成员5'],rate:190,itinerary:defTrip(),expenses:[],wishes:[],packing:defPack()}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function loadImgCache(){try{imgCache=JSON.parse(localStorage.getItem(IMG_KEY)||'{}')}catch(e){imgCache={}}}
+function saveImgCache(){try{localStorage.setItem(IMG_KEY,JSON.stringify(imgCache))}catch(e){}}
+function hydrateImages(){if(!state||!Array.isArray(state.wishes))return;state.wishes.forEach(w=>{if(!w.image&&imgCache[w.id])w.image=imgCache[w.id]})}
+function loadLocal(){try{localTs=Number(localStorage.getItem(KEY+'_ts'))||0;const r=localStorage.getItem(KEY);if(!r)return defState();const s=Object.assign(defState(),JSON.parse(r));if(!Array.isArray(s.packing))s.packing=defPack();return s}catch(e){return defState()}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+'_ts',String(localTs||Date.now()));saveImgCache()}catch(e){console.warn('本地保存失败',e)}}
+function toCny(a,c){return c==='CNY'?Number(a)||0:(Number(a)||0)/(state.rate||190)}
+function day(ds){if(!state.itinerary[ds])state.itinerary[ds]={title:'',items:[]};const d=state.itinerary[ds];if(!d.items)d.items=[];d.items.forEach(x=>{if(!x.transport)x.transport={type:'',duration:0,line:''}});return d}
+function marks(it){if(!Array.isArray(it.marks))it.marks=[];while(it.marks.length<state.members.length)it.marks.push(null);it.marks.length=state.members.length;return it.marks}
+function compress(f,w,q,cb){const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>{let x=i.width,y=i.height;if(x>w){y=Math.round(y*w/x);x=w}const c=document.createElement('canvas');c.width=x;c.height=y;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,x,y);g.drawImage(i,0,0,x,y);cb(c.toDataURL('image/jpeg',q))};i.src=e.target.result};r.readAsDataURL(f)}
+function focusDesc(){const a=document.activeElement;if(!a||!['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return null;return{id:a.id,bind:a.dataset.bind||'',ef:a.dataset.ef||'',date:a.dataset.date||'',idx:a.dataset.idx||'',idv:a.dataset.id||'',s:typeof a.selectionStart==='number'?a.selectionStart:null,e:typeof a.selectionEnd==='number'?a.selectionEnd:null}}
+function restoreFocus(d){if(!d)return;let el=d.id?document.getElementById(d.id):null;if(!el&&d.bind){let q='[data-bind="'+d.bind+'"]';if(d.date)q+='[data-date="'+d.date+'"]';if(d.idx!=='')q+='[data-idx="'+d.idx+'"]';if(d.idv)q+='[data-id="'+d.idv+'"]';el=document.querySelector(q)}if(!el&&d.ef){const b=document.querySelector('.we');el=(b||document).querySelector('[data-ef="'+d.ef+'"]')}if(el)try{el.focus({preventScroll:true});if(d.s!==null&&el.setSelectionRange)el.setSelectionRange(d.s,d.e)}catch(e){}}
+function hasRealData(s){
+if(!s)return false;
+if((s.expenses&&s.expenses.length)||(s.wishes&&s.wishes.length))return true;
+const def=defState();
+if(JSON.stringify(s.members)!==JSON.stringify(def.members))return true;
+if(Number(s.rate)!==def.rate)return true;
+if(Array.isArray(s.packing)){
+if(s.packing.length!==def.packing.length)return true;
+for(let i=0;i<s.packing.length;i++){
+const a=s.packing[i],b=def.packing[i];
+if(!a)return true;
+if(a.name!==b.name)return true;
+if((a.marks||[]).some(x=>x))return true;
+}
+}
+if(s.itinerary&&def.itinerary){
+for(const ds of DATES){
+const a=s.itinerary[ds],b=def.itinerary[ds];
+if(!a)continue;
+if(a.title!==b.title)return true;
+if((a.items||[]).length!==b.items.length)return true;
+for(let j=0;j<(a.items||[]).length;j++){
+const x=a.items[j],y=b.items[j];
+if(x.time!==y.time||x.text!==y.text)return true;
+if((x.transport&&x.transport.type)!==(y.transport&&y.transport.type))return true;
+}
+}
+}
+return false;
+}
+function status(t,c){const e=document.getElementById('sync');e.textContent=t;e.className='sync'+(c?' '+c:'')}
+function snapshot(reason){
+try{
+const arr=JSON.parse(localStorage.getItem(SNAP_KEY)||'[]');
+const snapData=clone(state);
+snapData.wishes=(snapData.wishes||[]).map(w=>{const x=Object.assign({},w);x.image='';return x});
+const s={t:Date.now(),reason:reason||'自动保存',sum:'成员'+state.members.length+'，消费'+(state.expenses||[]).length+'笔，心愿'+(state.wishes||[]).length+'件，行李'+(state.packing||[]).length+'项',data:snapData};
+if(arr.length){
+const first=arr[0];
+if(first.sum===s.sum&&JSON.stringify(first.data)===JSON.stringify(s.data))return;
+}
+arr.unshift(s);
+if(arr.length>15)arr.length=15;
+localStorage.setItem(SNAP_KEY,JSON.stringify(arr));
+}catch(e){}
+}
+function renderSnaps(){
+const el=document.getElementById('snapList');if(!el)return;
+let arr=[];try{arr=JSON.parse(localStorage.getItem(SNAP_KEY)||'[]')}catch(e){}
+if(!arr.length){el.innerHTML='<div class="hint">还没有历史快照，修改一次后就会自动生成。</div>';return}
+el.innerHTML=arr.map((s,i)=>{
+const d=new Date(s.t);
+const ts=d.getMonth()+1+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+return '<div class="snap"><div><b>'+ts+' · '+esc(s.reason)+'</b><small>'+esc(s.sum)+'</small></div><button class="bo" style="flex:none;padding:7px 10px;min-height:36px" data-act="restoreSnap" data-idx="'+i+'">恢复</button></div>';
+}).join('');
+}
+function loadMqtt(cb){if(window.mqtt)return cb(true);const urls=['https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js','https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js','https://cdn.bootcdn.net/ajax/libs/mqtt/4.3.7/mqtt.min.js'];let i=0;(function next(){if(i>=urls.length)return cb(false);const s=document.createElement('script');s.src=urls[i++];s.onload=()=>cb(true);s.onerror=next;document.head.appendChild(s)})()}
+function lightPayload(){
+const copy=clone(state);
+copy.wishes=(copy.wishes||[]).map(w=>{const x=Object.assign({},w);if(x.image){imgCache[x.id]=x.image;x.image=''}return x});
+return copy;
+}
+function publish(){if(busy||!mq||!mq.connected)return;
+if(!hasRealData(state)&&!gotCloud)return;
+const light=lightPayload();
+saveImgCache();
+const pl=JSON.stringify({event:'state',updatedAt:localTs||Date.now(),by:MID,hasData:hasRealData(state),data:light});
+if(pl.length>900000){status('数据太大，图片已另传','warn');return}
+mq.publish(TOPIC,pl,{qos:1,retain:true});
+(state.wishes||[]).forEach(w=>{if(w.image){const small=JSON.stringify({id:w.id,data:w.image});if(small.length<60000)mq.publish(IMG_TOPIC,small,{qos:1,retain:true})}});
+}
+function connectMqtt(){
+status('正在连接多人实时同步...');
+try{mq=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'korea2027_'+MID,clean:true,reconnectPeriod:4000,connectTimeout:8000})}catch(e){status('未连上同步服务，数据已保存在本机','warn');return}
+mq.on('connect',()=>{
+mq.subscribe(TOPIC,{qos:1},err=>{
+if(err){status('同步订阅失败，数据已保存在本机','warn');return}
+mq.subscribe(IMG_TOPIC,{qos:1});
+status('已连接，正在核对云端与本机数据...','ok');
+mq.publish(TOPIC,JSON.stringify({event:'ask',by:MID}),{qos:1});
+clearTimeout(seedT);
+seedT=setTimeout(()=>{
+if(!gotCloud){
+if(hasRealData(state)){
+localTs=Date.now();saveLocal();publish();
+status('云端空白，已用本机记录恢复同步','ok');
+}else{
+status('已连接，等待其他设备的数据...','ok');
+}
+}
+},1800);
+});
+});
+mq.on('message',(tp,pl)=>{
+try{
+const m=JSON.parse(pl.toString());
+if(!m)return;
+if(tp===IMG_TOPIC){
+if(m.id&&m.data){imgCache[m.id]=m.data;saveImgCache();hydrateImages();if(!busy){const f=focusDesc();renderWish();restoreFocus(f)}}
+return;
+}
+if(tp!==TOPIC)return;
+if(m.event==='ask'){if(hasRealData(state)||gotCloud){publish()}return}
+if(m.event!=='state')return;
+gotCloud=true;clearTimeout(seedT);
+if(busy)return;
+const remote=Object.assign(defState(),m.data||{});
+if(!Array.isArray(remote.packing))remote.packing=defPack();
+const rt=Number(m.updatedAt)||0;
+const remoteReal=hasRealData(remote);
+const localReal=hasRealData(state);
+if(localReal&&!remoteReal&&!m.cleared){
+status('检测到云端空白，已阻止覆盖，正在用本机恢复...','warn');
+localTs=Date.now();saveLocal();setTimeout(publish,200);
+return;
+}
+if(rt>localTs){
+snapshot('同步覆盖前自动备份');
+busy=true;
+const f=focusDesc();
+state=remote;hydrateImages();localTs=rt;saveLocal();
+renderAll();restoreFocus(f);
+busy=false;
+}
+}catch(e){}
+});
+mq.on('close',()=>status('同步暂时断开，数据已保存在本机','warn'));
+mq.on('reconnect',()=>status('正在重新连接同步...'));
+mq.on('error',()=>status('未连上同步服务，数据已保存在本机','warn'));
+}
+function save(){
+localTs=Date.now();saveLocal();snapshot('自动快照');
+if(mq&&mq.connected){clearTimeout(pubT);pubT=setTimeout(publish,250)}
+}
+window.addEventListener('beforeunload',()=>{saveLocal()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocal()});
+function rcd(){const e=document.getElementById('cd'),n=new Date(),s=new Date(2027,0,25),d=Math.ceil((s-n)/86400000);e.innerHTML=d>0?'距离出发还有 <strong>'+d+'</strong> 天':(d>-6?'正在旅行中，玩得开心':'行程已结束，美好回忆永存')}
+function renderTrip(){document.getElementById('trip').innerHTML=DATES.map((ds,i)=>{const d=day(ds),inf=di(ds);const items=d.items.map((it,j)=>{const t=it.transport||{type:'',duration:0,line:''};const to=TT.map(x=>'<option value="'+x.v+'"'+(t.type===x.v?' selected':'')+'>'+x.l+'</option>').join('');const du=DUR.map(m=>'<option value="'+m+'"'+((t.duration||0)==m?' selected':'')+'>'+(m?m+' 分钟':'时长')+'</option>').join('');const lo='<option value="">线路</option>'+SL.map(l=>'<option value="'+l+'"'+(t.line===l?' selected':'')+'>'+l+'</option>').join('');let ex='';if(t.type)ex+='<select class="fld" data-bind="trDur" data-date="'+ds+'" data-idx="'+j+'">'+du+'</select>';if(t.type==='subway')ex+='<select class="fld" data-bind="trLine" data-date="'+ds+'" data-idx="'+j+'">'+lo+'</select>';return '<div class="ib"><div class="it"><input class="fld a" data-bind="itTime" data-date="'+ds+'" data-idx="'+j+'" value="'+esc(it.time)+'" placeholder="时间"><input class="fld b" data-bind="itText" data-date="'+ds+'" data-idx="'+j+'" value="'+esc(it.text)+'" placeholder="行程内容"><button class="del" data-act="delIt" data-date="'+ds+'" data-idx="'+j+'">&times;</button></div><div class="tr"><select class="fld" data-bind="trType" data-date="'+ds+'" data-idx="'+j+'">'+to+'</select>'+ex+'</div></div>'}).join('');return '<div class="day"><div class="dh"><span class="dn">DAY '+(i+1)+'</span><span class="dd">'+inf.md+'<span>'+inf.wd+'</span></span></div><input class="dt" data-bind="dayTitle" data-date="'+ds+'" value="'+esc(d.title)+'" placeholder="今日主题（点击编辑）">'+items+'<button class="add" data-act="addIt" data-date="'+ds+'">+ 添加行程</button></div>'}).join('')}
+function renderExp(){
+const sm=document.getElementById('expM'),km=sm.value;sm.innerHTML=state.members.map((m,i)=>'<option value="'+i+'">'+esc(m)+'</option>').join('');if(km&&+km<state.members.length)sm.value=km;
+const sd=document.getElementById('expD'),kd=sd.value;sd.innerHTML=DATES.map(ds=>{const x=di(ds);return'<option value="'+ds+'">'+x.md+' '+x.wd+'</option>'}).join('');if(kd)sd.value=kd;
+let tot=0;const bm=state.members.map(()=>0),cm=state.members.map(()=>0);
+state.expenses.forEach(e=>{const c=toCny(e.amount,e.currency);tot+=c;if(bm[e.member]!==undefined){bm[e.member]+=c;cm[e.member]++}});
+document.getElementById('expStats').innerHTML='<div class="st"><div class="l">总花费</div><div class="v">'+YEN+fmt(tot)+'</div></div><div class="st"><div class="l">人均</div><div class="v">'+YEN+fmt(tot/state.members.length)+'</div></div><div class="st"><div class="l">记录笔数</div><div class="v">'+state.expenses.length+'</div></div>';
+document.getElementById('expMem').innerHTML=state.members.map((m,i)=>'<div class="ms '+(selM===i?'sel':'')+'" data-act="selMem" data-idx="'+i+'"><div class="n">'+esc(m)+'</div><div class="v">'+YEN+fmt(bm[i])+'</div><div class="s">'+cm[i]+' 笔，点击看明细</div></div>').join('');
+document.getElementById('expDetail').innerHTML=(selM===null||selM>=state.members.length)?'':memDetail(selM);
+const gr=DATES.map(ds=>{const rs=state.expenses.filter(e=>e.date===ds);if(!rs.length)return'';const sum=rs.reduce((a,e)=>a+toCny(e.amount,e.currency),0),inf=di(ds);return'<div class="dg"><div class="dgh"><span>'+inf.md+' '+inf.wd+'</span><span>'+YEN+fmt(sum)+'</span></div>'+rs.map(expRow).join('')+'</div>'}).join('');
+document.getElementById('expList').innerHTML=gr||'<div class="card"><div class="empty">还没有消费记录</div></div>'}
+function expRow(e){const sym=e.currency==='CNY'?YEN:WON,c=toCny(e.amount,e.currency);return'<div class="er"><span class="tag">'+esc(e.category)+'</span><span class="who">'+esc(state.members[e.member]||'?')+'</span><span class="amt">'+sym+Number(e.amount).toLocaleString()+'</span>'+(e.currency==='KRW'?'<span class="cny">约'+YEN+fmt(c)+'</span>':'')+'<span class="note">'+esc(e.note)+'</span><button class="del" data-act="expDel" data-id="'+e.id+'">&times;</button></div>'}
+function memDetail(i){const rows=state.expenses.filter(e=>e.member===i),by={};let tot=0;rows.forEach(e=>{const c=toCny(e.amount,e.currency);tot+=c;by[e.category]=(by[e.category]||0)+c});const en=Object.entries(by).sort((a,b)=>b[1]-a[1]);const hd='<div class="md"><div><h4>'+esc(state.members[i])+'</h4><p>共 '+rows.length+' 笔，合计 '+YEN+fmt(tot)+'</p></div><div class="seg"><button class="sb '+(chart==='bar'?'on':'')+'" data-act="chart" data-type="bar">柱状图</button><button class="sb '+(chart==='pie'?'on':'')+'" data-act="chart" data-type="pie">饼图</button></div></div>';if(!en.length)return'<div class="card"><div class="md">'+hd+'</div><div class="empty">这位成员还没有消费记录</div></div>';let ch='';if(chart==='bar'){ch='<div class="bars">'+en.map(([c,a])=>'<div class="br"><span class="bl">'+esc(c)+'</span><div class="bt"><div class="bf" style="width:'+(tot?a/tot*100:0).toFixed(1)+'%;background:'+(CC[c]||'#94a3b8')+'"></div></div><span class="bv">'+YEN+fmt(a)+'</span></div>').join('')+'</div>'}else{let acc=0;const st=en.map(([c,a])=>{const p=tot?a/tot*100:0,s=(CC[c]||'#94a3b8')+' '+acc.toFixed(2)+'% '+(acc+p).toFixed(2)+'%';acc+=p;return s});ch='<div class="pw"><div class="pie" style="background:conic-gradient('+st.join(',')+')"></div><div class="lg">'+en.map(([c,a])=>'<div class="lr"><span class="dot" style="background:'+(CC[c]||'#94a3b8')+'"></span><span>'+esc(c)+'</span><span>'+YEN+fmt(a)+'</span></div>').join('')+'</div></div>'}return'<div class="card"><div class="md">'+hd+'</div>'+ch+'</div>'}
+function renderWish(){
+const sm=document.getElementById('wishM'),km=sm.value;sm.innerHTML=state.members.map((m,i)=>'<option value="'+i+'">'+esc(m)+'</option>').join('');if(km&&+km<state.members.length)sm.value=km;
+const all=state.wishes.reduce((a,w)=>a+toCny(w.price,w.currency),0),buy=state.wishes.filter(w=>w.bought).reduce((a,w)=>a+toCny(w.price,w.currency),0);
+document.getElementById('wishStats').innerHTML='<div class="st"><div class="l">心愿总数</div><div class="v">'+state.wishes.length+'</div></div><div class="st"><div class="l">总预算</div><div class="v">'+YEN+fmt(all)+'</div></div><div class="st"><div class="l">已购金额</div><div class="v">'+YEN+fmt(buy)+'</div></div>';
+document.getElementById('wishList').innerHTML=state.members.map((m,i)=>{const its=state.wishes.filter(w=>w.member===i),bg=its.reduce((a,w)=>a+toCny(w.price,w.currency),0),bc=its.filter(w=>w.bought).length,cl=colM.has(i);let body='';if(!cl&&its.length){const mp=new Map();its.forEach(w=>{const c=w.category||'其他';if(!mp.has(c))mp.set(c,[]);mp.get(c).push(w)});const od=WC.filter(c=>mp.has(c)).concat([...mp.keys()].filter(c=>!WC.includes(c)));body=od.map(c=>{const ci=mp.get(c),ck=i+'|'+c,cc=colC.has(ck),cb=ci.reduce((a,w)=>a+toCny(w.price,w.currency),0);return'<div class="ch" data-act="colCat" data-idx="'+i+'" data-cat="'+esc(c)+'"><span class="ar">'+(cc?'+':'-')+'</span><span>'+esc(c)+'</span><span style="font-weight:400;font-size:11.5px">'+ci.length+'件，'+YEN+fmt(cb)+'</span></div><div style="'+(cc?'display:none':'')+'">'+ci.map(wishRow).join('')+'</div>'}).join('')}else if(!cl){body='<div class="empty">还没有想买的东西</div>'}return'<div class="wc"><div class="wh" data-act="colMem" data-idx="'+i+'"><span class="ar">'+(cl?'+':'-')+'</span><span class="av">'+esc((m||'?').slice(0,1))+'</span><span class="wn">'+esc(m)+'</span><span class="ws">'+(its.length?'预算 '+YEN+fmt(bg)+'，已买 '+bc+'/'+its.length:'')+'</span></div>'+body+'</div>'}).join('')}
+function wishRow(w){
+const sym=w.currency==='CNY'?YEN:WON,ed=editW===w.id;
+const im=w.image||imgCache[w.id]||'';
+const row='<div class="wi '+(w.bought?'done':'')+'"><input type="checkbox" data-bind="wishBought" data-id="'+w.id+'"'+(w.bought?' checked':'')+'><span class="wib">'+(im?'<img class="thumb" src="'+esc(im)+'">':'')+'<span class="cat">'+esc(w.category||'其他')+'</span>'+esc(w.name)+(w.note?'<span class="wnt">'+esc(w.note)+'</span>':'')+'</span><span class="wp">'+sym+Number(w.price).toLocaleString()+'</span><button class="edit" data-act="wishEdit" data-id="'+w.id+'">改</button><button class="del" data-act="wishDel" data-id="'+w.id+'">&times;</button></div>';
+if(!ed)return row;
+return row+'<div class="we"><div class="grid"><input class="fld" data-ef="name" value="'+esc(w.name)+'" placeholder="商品名称"><input class="fld" data-ef="price" type="number" value="'+w.price+'" placeholder="价格" min="0" inputmode="decimal"><select class="fld" data-ef="currency"><option value="KRW"'+(w.currency==='KRW'?' selected':'')+'>&#8361; 韩元</option><option value="CNY"'+(w.currency==='CNY'?' selected':'')+'>&#165; 人民币</option></select><select class="fld" data-ef="category">'+WC.map(c=>'<option'+(w.category===c?' selected':'')+'>'+c+'</option>').join('')+'</select><input class="fld" data-ef="note" value="'+esc(w.note)+'" placeholder="备注（在哪买 / 型号等）"></div><div class="ei"><input type="hidden" data-ef="image" value="'+esc(im)+'"><img class="prev" src="'+esc(im)+'" style="'+(im?'':'display:none')+'"><input class="fld" type="file" data-ef="imageFile" accept="image/*" style="flex:1;padding:6px;min-height:38px"><button type="button" class="bo" data-act="wishRmImg" style="flex:none;padding:8px 10px;min-height:38px">移除图片</button></div><div class="ea"><button class="btn" data-act="wishSave" data-id="'+w.id+'">保存修改</button><button class="bo" data-act="wishCancel">取消</button></div></div>'}
+function renderPack(){
+const mem=state.members,hd='<tr><th>物品</th>'+mem.map(m=>'<th>'+esc(m)+'</th>').join('')+'</tr>';
+const rows=state.packing.map(it=>{const mk=marks(it);const cs=mem.map((_,mi)=>{const st=mk[mi],sym=st==='yes'?'&#10004;':st==='no'?'&#10006;':'&#9675;',cl=st==='yes'?'y':st==='no'?'n':'';return'<td><button class="cb '+cl+'" data-act="cyc" data-id="'+it.id+'" data-mi="'+mi+'">'+sym+'</button></td>'}).join('');return'<tr><td><div class="pk"><input class="pkn" data-bind="pkName" data-id="'+it.id+'" value="'+esc(it.name)+'" placeholder="物品名称"><button class="del" data-act="pkDel" data-id="'+it.id+'">&times;</button></div></td>'+cs+'</tr>'}).join('');
+const sums=mem.map((_,mi)=>state.packing.filter(it=>marks(it)[mi]==='yes').length);
+document.getElementById('packTable').innerHTML='<table class="pkt"><thead>'+hd+'</thead><tbody>'+(rows||'<tr><td colspan="'+(mem.length+1)+'" class="empty">还没有物品</td></tr>')+'</tbody><tfoot><tr class="pks"><td>已带件数</td>'+sums.map(s=>'<td>'+s+'</td>').join('')+'</tr></tfoot></table>';
+let y=0,n=0;state.packing.forEach(it=>marks(it).forEach(v=>{if(v==='yes')y++;if(v==='no')n++}));const tot=state.packing.length*mem.length;
+document.getElementById('packStats').innerHTML='<div class="st"><div class="l">物品数</div><div class="v">'+state.packing.length+'</div></div><div class="st"><div class="l">已认领</div><div class="v">'+y+'</div></div><div class="st"><div class="l">待确定</div><div class="v">'+(tot-y-n)+'</div></div>'}
+function renderSet(){document.getElementById('memIn').innerHTML=state.members.map((m,i)=>'<input class="fld" data-bind="memName" data-idx="'+i+'" value="'+esc(m)+'" placeholder="成员 '+(i+1)+'">').join('');document.getElementById('rate').value=state.rate;renderSnaps()}
+function renderAll(){renderTrip();renderExp();renderWish();renderPack();renderSet();rcd()}
+document.addEventListener('input',e=>{
+const el=e.target,b=el.dataset.bind;if(!b)return;
+if(b==='dayTitle'){day(el.dataset.date).title=el.value;save()}
+else if(b==='itTime'){day(el.dataset.date).items[+el.dataset.idx].time=el.value;save()}
+else if(b==='itText'){day(el.dataset.date).items[+el.dataset.idx].text=el.value;save()}
+else if(b==='memName'){state.members[+el.dataset.idx]=el.value;save()}
+else if(b==='rate'){const v=parseFloat(el.value);if(v>0){state.rate=v;save()}}
+else if(b==='pkName'){const it=state.packing.find(x=>x.id===el.dataset.id);if(it){it.name=el.value;save()}}
+});
+document.addEventListener('change',e=>{
+const el=e.target;
+if(el.type==='file'){
+if(el.id==='wishImg'){const f=el.files[0];if(!f)return;compress(f,260,.45,d=>{pendingImg=d;document.getElementById('wishPrev').innerHTML='<img class="thumb" src="'+d+'"><button type="button" class="bo" data-act="clrImg" style="width:auto;padding:6px 10px;min-height:38px">清除图片</button>'});return}
+if(el.dataset.ef==='imageFile'){const f=el.files[0];if(!f)return;const box=el.closest('.we');if(!box)return;compress(f,260,.45,d=>{const h=box.querySelector('[data-ef="image"]');if(h)h.value=d;const p=box.querySelector('.prev');if(p){p.src=d;p.style.display='block'}});return}}
+const b=el.dataset.bind;
+if(b==='trType'){const d=day(el.dataset.date),it=d.items[+el.dataset.idx];it.transport=it.transport||{type:'',duration:0,line:''};it.transport.type=el.value;if(el.value!=='subway')it.transport.line='';if(!el.value)it.transport.duration=0;save();renderTrip()}
+else if(b==='trDur'){const it=day(el.dataset.date).items[+el.dataset.idx];it.transport=it.transport||{type:'',duration:0,line:''};it.transport.duration=+el.value;save()}
+else if(b==='trLine'){const it=day(el.dataset.date).items[+el.dataset.idx];it.transport=it.transport||{type:'',duration:0,line:''};it.transport.line=el.value;save()}
+else if(b==='memName'){state.members[+el.dataset.idx]=el.value||'成员'+(+el.dataset.idx+1);save();renderExp();renderWish();renderPack()}
+else if(b==='rate'){const v=parseFloat(el.value);state.rate=v>0?v:190;save();renderExp();renderWish()}
+else if(b==='wishBought'){const w=state.wishes.find(x=>x.id===el.dataset.id);if(w){w.bought=el.checked;save();renderWish()}}
+});
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+if(a==='addIt'){day(el.dataset.date).items.push({time:'',text:'',transport:{type:'',duration:0,line:''}});save();renderTrip()}
+else if(a==='delIt'){snapshot('删除行程前备份');day(el.dataset.date).items.splice(+el.dataset.idx,1);save();renderTrip()}
+else if(a==='expAdd'){const amt=parseFloat(document.getElementById('expA').value);if(!amt||amt<=0){alert('请输入正确的金额');return}state.expenses.push({id:uid(),member:+document.getElementById('expM').value,date:document.getElementById('expD').value,category:document.getElementById('expC').value,amount:amt,currency:document.getElementById('expCur').value,note:document.getElementById('expN').value.trim()});save();document.getElementById('expA').value='';document.getElementById('expN').value='';renderExp()}
+else if(a==='expDel'){snapshot('删除消费前备份');state.expenses=state.expenses.filter(x=>x.id!==el.dataset.id);save();renderExp()}
+else if(a==='selMem'){const i=+el.dataset.idx;selM=selM===i?null:i;renderExp()}
+else if(a==='chart'){chart=el.dataset.type;renderExp()}
+else if(a==='wishAdd'){const n=document.getElementById('wishN').value.trim(),p=parseFloat(document.getElementById('wishP').value),mi=+document.getElementById('wishM').value,cat=document.getElementById('wishC').value;if(!n){alert('请输入商品名称');return}state.wishes.push({id:uid(),member:mi,name:n,category:cat,price:isNaN(p)?0:p,currency:document.getElementById('wishCur').value,note:document.getElementById('wishNote').value.trim(),image:pendingImg||'',bought:false});colM.delete(mi);colC.delete(mi+'|'+cat);save();document.getElementById('wishN').value='';document.getElementById('wishP').value='';document.getElementById('wishNote').value='';pendingImg='';document.getElementById('wishPrev').innerHTML='';document.getElementById('wishImg').value='';renderWish()}
+else if(a==='wishDel'){snapshot('删除心愿前备份');state.wishes=state.wishes.filter(x=>x.id!==el.dataset.id);if(editW===el.dataset.id)editW=null;save();renderWish()}
+else if(a==='wishEdit'){editW=el.dataset.id;renderWish()}
+else if(a==='wishCancel'){editW=null;renderWish()}
+else if(a==='wishSave'){const w=state.wishes.find(x=>x.id===el.dataset.id),box=el.closest('.we');if(w&&box){const nv=box.querySelector('[data-ef="name"]').value.trim();w.name=nv||w.name;const p=parseFloat(box.querySelector('[data-ef="price"]').value);w.price=isNaN(p)?0:p;w.currency=box.querySelector('[data-ef="currency"]').value;w.category=box.querySelector('[data-ef="category"]').value;w.note=box.querySelector('[data-ef="note"]').value.trim();const h=box.querySelector('[data-ef="image"]');w.image=h?h.value:'';if(w.image)imgCache[w.id]=w.image;editW=null;saveImgCache();editW=null;save();renderWish()}}
+else if(a==='wishRmImg'){const box=el.closest('.we');if(box){const h=box.querySelector('[data-ef="image"]');if(h)h.value='';const p=box.querySelector('.prev');if(p){p.src='';p.style.display='none'}const fi=box.querySelector('[data-ef="imageFile"]');if(fi)fi.value=''}}
+else if(a==='clrImg'){pendingImg='';document.getElementById('wishPrev').innerHTML='';document.getElementById('wishImg').value=''}
+else if(a==='colMem'){const i=+el.dataset.idx;if(colM.has(i))colM.delete(i);else colM.add(i);renderWish()}
+else if(a==='colCat'){const i=+el.dataset.idx,c=el.dataset.cat,k=i+'|'+c;if(colC.has(k))colC.delete(k);else colC.add(k);renderWish()}
+else if(a==='packAdd'){const inp=document.getElementById('packNew'),n=inp.value.trim();if(!n){alert('请输入物品名称');return}state.packing.push({id:uid(),name:n,marks:state.members.map(()=>null)});save();inp.value='';renderPack()}
+else if(a==='pkDel'){snapshot('删除行李物品前备份');state.packing=state.packing.filter(x=>x.id!==el.dataset.id);save();renderPack()}
+else if(a==='cyc'){const it=state.packing.find(x=>x.id===el.dataset.id);if(it){const mk=marks(it),mi=+el.dataset.mi,cur=mk[mi];mk[mi]=cur==='yes'?'no':(cur==='no'?null:'yes');save();renderPack()}}
+else if(a==='export'){save();const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),x=document.createElement('a');x.href=u;x.download='korea-trip-2027-备份.json';x.click();URL.revokeObjectURL(u)}
+else if(a==='restoreSnap'){const arr=JSON.parse(localStorage.getItem(SNAP_KEY)||'[]'),s=arr[+el.dataset.idx];if(!s)return;if(!confirm('确定恢复到这条历史快照吗？当前状态会先自动备份。'))return;snapshot('恢复前自动备份');state=Object.assign(defState(),clone(s.data));hydrateImages();localTs=Date.now();gotCloud=true;save();renderAll();alert('已恢复历史快照')}
+else if(a==='clear'){if(confirm('确定清空所有数据吗？此操作不可恢复。')){snapshot('清空前自动备份');state=defState();selM=null;editW=null;colM.clear();colC.clear();pendingImg='';localTs=Date.now();gotCloud=true;save();if(mq&&mq.connected){mq.publish(TOPIC,JSON.stringify({event:'state',cleared:true,updatedAt:localTs,by:MID,hasData:false,data:state}),{qos:1,retain:true})}renderAll()}}
+});
+document.getElementById('packNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.querySelector('[data-act="packAdd"]').click()}});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById('p-'+b.dataset.tab).classList.add('on')}));
+document.getElementById('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);snapshot('导入前自动备份');state=Object.assign(defState(),d);if(!Array.isArray(state.packing))state.packing=defPack();selM=null;editW=null;colM.clear();colC.clear();pendingImg='';localTs=Date.now();gotCloud=true;save();renderAll();alert('导入成功！')}catch(x){alert('文件格式有误，请选择导出的 JSON 文件。')}e.target.value=''};r.readAsText(f)});
+(function init(){
+document.getElementById('wishC').innerHTML=WC.map(c=>'<option>'+c+'</option>').join('');
+loadImgCache();
+state=loadLocal();
+hydrateImages();
+renderAll();
+status('正在连接多人同步...');
+loadMqtt(ok=>{if(!ok){status('同步脚本没加载出来，数据已安全保存在本机','warn');return}connectMqtt()});
+})();
+</script>
+</body>
+</html>
